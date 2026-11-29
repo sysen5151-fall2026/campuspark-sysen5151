@@ -46,13 +46,16 @@ class SqliteReservationStore:
         with self._lock, self._db:
             self._db.execute("BEGIN IMMEDIATE")
             records = self.all()
+            # F.5.3.1 Match Repeated Request
             saved = self.saved_for(request["request_id"])
             if saved is not None:
                 return saved, None, records
+            # F.5.3.2 Check Capacity for Period
             if capacity is None:
                 return None, "missing_data", records
             if _peak_held(records, request["pool_id"], request["start"], request["end"]) >= capacity:
                 return None, "pool_full", records
+            # F.5.3.3 Record Capacity Hold, inside the same write transaction as the check
             saved = self._insert(request)
             return saved, None, records + [saved]
 

@@ -94,7 +94,7 @@ As of November 2026. Working means it runs in the product and has passing tests.
 | C.2 Trip Validation Subsystem | F.2 | `functions/f2_validate_trip_eligibility.py` | Working |
 | C.3 Location Data Subsystem | F.3 | `functions/f3_gather_lot_location_and_route_data.py` | Partial: lot locations and walking times come from fixture data |
 | C.4 Option Selection Subsystem | F.4 | `functions/f4_present_eligible_parking_options.py` | Working |
-| C.5 Reservation Subsystem | F.5, F.5.1 to F.5.4 | `functions/f5_*.py`, `functions/cancel_future_reservation.py`, `data/` | Working: SQLite records, the final place guarded in one write transaction, cancellation before the start |
+| C.5 Reservation Subsystem | F.5, F.5.1 to F.5.4, F.5.3.1 to F.5.3.3 | `functions/f5_*.py`, `functions/cancel_future_reservation.py`, `data/` | Working: SQLite records, the final place guarded in one write transaction, cancellation before the start |
 | C.6 Confirmation Subsystem | F.6 | `functions/f6_provide_confirmation_and_route_guidance.py` | Working |
 | C.7 Reporting Subsystem | F.7 | `functions/f7_report_reservations_and_affected_bookings.py` | Working: the staff console lists bookings a change affects |
 | Campus Identity & Permit System | X.C.3 | `integrations/permit/` | Partial: fixture permits until Campus IT approves access |
