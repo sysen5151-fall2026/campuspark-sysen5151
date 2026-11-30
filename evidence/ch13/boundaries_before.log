@@ -1,0 +1,233 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\clean_venv\Scripts\python.exe
+rootdir: C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[None] FAILED [  6%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer1] FAILED [ 13%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer2] FAILED [ 20%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer3] FAILED [ 26%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer4] FAILED [ 33%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_transport_failure_fails_closed[TimeoutError] FAILED [ 40%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_transport_failure_fails_closed[ConnectionError] FAILED [ 46%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_missing_booking_period_is_rejected_before_permit_lookup[arrival] PASSED [ 53%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_missing_booking_period_is_rejected_before_permit_lookup[hours] PASSED [ 60%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_blank_destination_is_rejected_before_permit_lookup PASSED [ 66%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_map_transport_failure_returns_no_options_and_keeps_saved_booking[TimeoutError] FAILED [ 73%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_map_transport_failure_returns_no_options_and_keeps_saved_booking[ConnectionError] FAILED [ 80%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_map_failure_marks_guidance_unavailable_without_cancelling_booking PASSED [ 86%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_cross_driver_request_id_replay_does_not_disclose_or_change_booking FAILED [ 93%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_owner_retry_keeps_original_reservation_after_capacity_change PASSED [100%]
+
+================================== FAILURES ===================================
+______ test_incomplete_or_wrong_driver_permit_answer_fails_closed[None] _______
+
+client = <starlette.testclient.TestClient object at 0x0000026407F9F0E0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026407FC0F50>
+answer = None
+
+    @pytest.mark.parametrize("answer", [None, {}, {"status": "eligible", "driver_id": "student01"},
+        {"status": "eligible", "driver_id": "student01", "permit": ""},
+        {"status": "eligible", "driver_id": "visitor01", "permit": "student"}])
+    def test_incomplete_or_wrong_driver_permit_answer_fails_closed(client, monkeypatch, answer):
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:40: AssertionError
+_____ test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer1] _____
+
+client = <starlette.testclient.TestClient object at 0x0000026407F9FEF0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026407FC3F20>
+answer = {}
+
+    @pytest.mark.parametrize("answer", [None, {}, {"status": "eligible", "driver_id": "student01"},
+        {"status": "eligible", "driver_id": "student01", "permit": ""},
+        {"status": "eligible", "driver_id": "visitor01", "permit": "student"}])
+    def test_incomplete_or_wrong_driver_permit_answer_fails_closed(client, monkeypatch, answer):
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:40: AssertionError
+_____ test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer2] _____
+
+client = <starlette.testclient.TestClient object at 0x0000026407FC3E60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002640805AF00>
+answer = {'driver_id': 'student01', 'status': 'eligible'}
+
+    @pytest.mark.parametrize("answer", [None, {}, {"status": "eligible", "driver_id": "student01"},
+        {"status": "eligible", "driver_id": "student01", "permit": ""},
+        {"status": "eligible", "driver_id": "visitor01", "permit": "student"}])
+    def test_incomplete_or_wrong_driver_permit_answer_fails_closed(client, monkeypatch, answer):
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:40: AssertionError
+_____ test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer3] _____
+
+client = <starlette.testclient.TestClient object at 0x000002640805BDD0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002640805A9F0>
+answer = {'driver_id': 'student01', 'permit': '', 'status': 'eligible'}
+
+    @pytest.mark.parametrize("answer", [None, {}, {"status": "eligible", "driver_id": "student01"},
+        {"status": "eligible", "driver_id": "student01", "permit": ""},
+        {"status": "eligible", "driver_id": "visitor01", "permit": "student"}])
+    def test_incomplete_or_wrong_driver_permit_answer_fails_closed(client, monkeypatch, answer):
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+            assert response.status_code == 200
+>           assert "error" in response.json()
+E           AssertionError: assert 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [], 'permit': '', ...}
+E            +  where {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [], 'permit': '', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:41: AssertionError
+_____ test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer4] _____
+
+client = <starlette.testclient.TestClient object at 0x00000264080586B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026408058320>
+answer = {'driver_id': 'visitor01', 'permit': 'student', 'status': 'eligible'}
+
+    @pytest.mark.parametrize("answer", [None, {}, {"status": "eligible", "driver_id": "student01"},
+        {"status": "eligible", "driver_id": "student01", "permit": ""},
+        {"status": "eligible", "driver_id": "visitor01", "permit": "student"}])
+    def test_incomplete_or_wrong_driver_permit_answer_fails_closed(client, monkeypatch, answer):
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+            assert response.status_code == 200
+>           assert "error" in response.json()
+E           AssertionError: assert 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [], 'permit': 'student', ...}
+E            +  where {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:41: AssertionError
+__________ test_permit_transport_failure_fails_closed[TimeoutError] ___________
+
+client = <starlette.testclient.TestClient object at 0x0000026408059370>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026407FC2E40>
+failure = <class 'TimeoutError'>
+
+    @pytest.mark.parametrize("failure", [TimeoutError, ConnectionError])
+    def test_permit_transport_failure_fails_closed(client, monkeypatch, failure):
+        def fail(_):
+            raise failure("injected permit transport failure")
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", fail)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:54: AssertionError
+_________ test_permit_transport_failure_fails_closed[ConnectionError] _________
+
+client = <starlette.testclient.TestClient object at 0x0000026407FC33B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026408067920>
+failure = <class 'ConnectionError'>
+
+    @pytest.mark.parametrize("failure", [TimeoutError, ConnectionError])
+    def test_permit_transport_failure_fails_closed(client, monkeypatch, failure):
+        def fail(_):
+            raise failure("injected permit transport failure")
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", fail)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:54: AssertionError
+_ test_map_transport_failure_returns_no_options_and_keeps_saved_booking[TimeoutError] _
+
+client = <starlette.testclient.TestClient object at 0x000002640905F050>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026409074200>
+failure = <class 'TimeoutError'>
+
+    @pytest.mark.parametrize("failure", [TimeoutError, ConnectionError])
+    def test_map_transport_failure_returns_no_options_and_keeps_saved_booking(client, monkeypatch, failure):
+        found = client.post("/api/options", json=trip()).json()
+        booking = client.post("/api/reserve", json=trip(lot_id="forest-home",
+            request_id="map-survival", search_id=found["search_id"])).json()
+        def fail(_):
+            raise failure("injected map transport failure")
+        monkeypatch.setattr(maps, "locations_and_routes", fail)
+        response = client.post("/api/options", json=trip())
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:88: AssertionError
+_ test_map_transport_failure_returns_no_options_and_keeps_saved_booking[ConnectionError] _
+
+client = <starlette.testclient.TestClient object at 0x000002640905FDA0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002640905D490>
+failure = <class 'ConnectionError'>
+
+    @pytest.mark.parametrize("failure", [TimeoutError, ConnectionError])
+    def test_map_transport_failure_returns_no_options_and_keeps_saved_booking(client, monkeypatch, failure):
+        found = client.post("/api/options", json=trip()).json()
+        booking = client.post("/api/reserve", json=trip(lot_id="forest-home",
+            request_id="map-survival", search_id=found["search_id"])).json()
+        def fail(_):
+            raise failure("injected map transport failure")
+        monkeypatch.setattr(maps, "locations_and_routes", fail)
+        response = client.post("/api/options", json=trip())
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+work\ch13\repo\tests\test_integration_boundaries.py:88: AssertionError
+___ test_cross_driver_request_id_replay_does_not_disclose_or_change_booking ___
+
+client = <starlette.testclient.TestClient object at 0x000002640905CDA0>
+
+    def test_cross_driver_request_id_replay_does_not_disclose_or_change_booking(client):
+        found = client.post("/api/options", json=trip()).json()
+        first = client.post("/api/reserve", json=trip(lot_id="forest-home",
+            request_id="owner-request", search_id=found["search_id"])).json()
+        other = client.post("/api/reserve", json=trip(driver_id="visitor01",
+            lot_id="visitor-garage", request_id="owner-request")).json()
+>       assert "error" in other and "confirmation" not in other
+E       AssertionError: assert ('error' in {'address': 'unavailable', 'confirmation': 'RES-00001', 'end': '11:00', 'guidance': None, ...})
+
+work\ch13\repo\tests\test_integration_boundaries.py:113: AssertionError
+============================== warnings summary ===============================
+work\ch13\repo_audit\clean_venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\clean_venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\boundaries_before.xml -
+=========================== short test summary info ===========================
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[None]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer1]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer2]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer3]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_incomplete_or_wrong_driver_permit_answer_fails_closed[answer4]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_transport_failure_fails_closed[TimeoutError]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_transport_failure_fails_closed[ConnectionError]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_map_transport_failure_returns_no_options_and_keeps_saved_booking[TimeoutError]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_map_transport_failure_returns_no_options_and_keeps_saved_booking[ConnectionError]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_cross_driver_request_id_replay_does_not_disclose_or_change_booking
+=================== 10 failed, 5 passed, 1 warning in 0.82s ===================
