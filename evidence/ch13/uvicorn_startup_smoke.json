@@ -1,0 +1,99 @@
+{
+  "server": "uvicorn 0.55.0",
+  "address": "http://127.0.0.1:8767",
+  "network": "localhost TCP only",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "ms": 58.8762,
+      "content_type": "text/html; charset=utf-8",
+      "body": {
+        "contains_campuspark": true,
+        "bytes": 8859
+      }
+    },
+    {
+      "path": "/api/options",
+      "status": 200,
+      "ms": 34.6143,
+      "content_type": "application/json",
+      "body": {
+        "permit": "student",
+        "start": "09:00",
+        "end": "11:00",
+        "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+        "search_id": "3f8fa7bd7e8f465caba1aeeddc2a8dda",
+        "reason": null,
+        "options": [
+          {
+            "lot_id": "forest-home",
+            "name": "Forest Home Drive",
+            "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+            "walk_minutes": 11,
+            "remaining": 15,
+            "capacity": 15,
+            "facts": [
+              "Permit rule: forest-home accepts student; your permit is student",
+              "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+              "No closure during 09:00-11:00",
+              "Trip: Duffield Hall, 09:00-11:00",
+              "Walking estimate: about 11 min",
+              "Approved rules version 1"
+            ]
+          },
+          {
+            "lot_id": "A-lot",
+            "name": "A Lot",
+            "address": "A Lot, Jessup Road, Ithaca, NY",
+            "walk_minutes": 14,
+            "remaining": 40,
+            "capacity": 40,
+            "facts": [
+              "Permit rule: A-lot accepts student, staff; your permit is student",
+              "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+              "No closure during 09:00-11:00",
+              "Trip: Duffield Hall, 09:00-11:00",
+              "Walking estimate: about 14 min",
+              "Approved rules version 1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/reserve",
+      "status": 200,
+      "ms": 15.19,
+      "content_type": "application/json",
+      "body": {
+        "confirmation": "RES-00001",
+        "lot": "Forest Home Drive",
+        "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+        "start": "09:00",
+        "end": "11:00",
+        "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+        "warning": null,
+        "note": "Capacity is held in our records. We do not sense the physical space."
+      }
+    },
+    {
+      "path": "/api/reservations/RES-00001?driver_id=student01",
+      "status": 200,
+      "ms": 14.9264,
+      "content_type": "application/json",
+      "body": {
+        "confirmation": "RES-00001",
+        "lot": "Forest Home Drive",
+        "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+        "start": "09:00",
+        "end": "11:00",
+        "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+        "warning": null,
+        "note": "Capacity is held in our records. We do not sense the physical space."
+      }
+    }
+  ],
+  "passed": true,
+  "not_tested": "browser rendering or user interaction"
+}

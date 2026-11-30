@@ -40,7 +40,7 @@ def request(request_id="req-1", pool_id="P-NORTH", start=540, end=660, driver_id
 
 
 def eligible(permit="student", status="eligible", driver_id=DRIVER):
-    return {"driver_id": driver_id, "status": status, "permit": permit}
+    return {"driver_id": driver_id, "status": status, "permit": permit, "valid_from": 0, "valid_until": 1440}
 
 
 def book(req, store, elig=None, rules=RULES):

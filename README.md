@@ -1,105 +1,120 @@
 # CampusPark
 
-Permit-aware campus parking recommendation and reservation platform. Course project for SYSEN 5151, Team 25.
+CampusPark helps students, staff and visitors find and reserve campus parking. This is the
+SYSEN 5151 Team 25 pilot. Hangting Zhu, Junjie Luo, Yixuan Zhu and Yuxin Wang are the team.
 
-## What problem this addresses
+The driver enters a destination, arrival time and stay length. The app checks a permit and
+shows eligible lots. The app checks permit rights and capacity again before it saves a booking.
+The staff page changes rules and lists bookings affected by a closure.
 
-A campus driver has to answer several questions before every trip. Where am I allowed to park with my permit. How far is that lot from where I am actually going. Will there be a space when I arrive. Today those answers live in different places, so the driver ends up comparing them by hand and often still guesses wrong.
+## Current build
 
-CampusPark brings those pieces into one flow. The driver gives a destination, an arrival time and how long they need to park. The system checks what their permit actually allows, looks up lot locations and routes, applies the parking rules and current capacity, and comes back with options the driver is eligible to use. The driver picks one, requests a reservation, and gets a confirmation and directions.
+This local Chapter 13 copy starts from commit `f9e194ec81c04fd78d108c61c004062404aa8fe7`.
+This Chapter 13 source includes the November 30 fixes. The report records the exact source
+revision and publication state. No main merge is claimed.
 
-## How a session runs
+- UC.1 search, booking and saved-booking lookup work with fixture data.
+- UC.2 rule changes and affected-booking reports work with a fixture staff account.
+- UC.3 lets the matching driver cancel a booking before it starts. The app keeps the cancelled
+  record, releases its whole time window, and makes repeated cancellation safe.
+- SQLite checks and saves a capacity hold in one write transaction. Saved reservations survive restart.
+- Rules and route guidance remain in memory. They reset on restart.
+- Permit answers must match the driver and cover the whole stay. The fixture explicitly covers
+  minute 0 to minute 1440 on one undated day. These sample values are not real permit rights.
+- Permit failure refuses a booking. Route failure cannot cancel a saved booking.
+- A request ID adds at most one booking. Another driver cannot use it to see that booking.
+- The product has no AI adapter. AI integration and semantic containment checks are deferred.
 
-This is the normal path, modeled as use case UC.1 in our Innoslate model.
+Capacity comes from the app's booking records. The app has no parking sensors. A confirmation
+does not prove that a physical space is empty. Permit and map services are fixtures. The staff
+ID is not real sign-in. Notifications, live sources and production privacy remain open. Cancellation
+uses the server's local clock on the same undated day; multi-day operation remains outside this pilot.
 
-1. Driver submits identity, destination, arrival time and parking duration
-2. CampusPark asks the Campus Identity & Permit System to validate identity and permit eligibility
-3. CampusPark asks the Campus Map & Navigation Service for lot locations and routes
-4. CampusPark applies parking rules, permit limits, location and available capacity, then presents the eligible options
-5. Driver selects an option and requests a reservation
-6. CampusPark rechecks eligibility and capacity, then records the reservation
-7. CampusPark returns the reservation confirmation and navigation guidance
+## Start the pilot
 
-Step 6 matters more than it looks. Conditions can change between the first search and the moment the driver commits, so eligibility and capacity are checked twice rather than once.
+Use Python 3.12. Windows PowerShell commands, from this folder:
 
-## What sits outside the system
-
-Four external participants, taken from the system context diagram in our Business or Mission Analysis report.
-
-| External system or actor | What it gives us | What we send it |
-| --- | --- | --- |
-| Campus Driver | Destination, arrival time, parking duration, option selection, reservation request | Eligible parking options, reservation confirmation, navigation guidance |
-| Campus Identity & Permit System | Identity and permit eligibility | Identity and permit validation requests |
-| Campus Map & Navigation Service | Lot locations and route information | Location and route requests |
-| Parking Administrator | Lot rules, permit restrictions, reservable capacity | Update acknowledgements |
-
-CampusPark does not own permit data or map data. It reads both and is responsible for turning them into a parking decision.
-
-## Scope
-
-Inside: trip intake, permit-aware filtering, option ranking, reservation records, confirmation and guidance, plus the administrative data that the recommendation depends on.
-
-Outside: cameras, parking sensors, license plate readers, physical gates, payment processing. The system also does not change university permit rules or enforce parking regulations.
-
-That boundary follows from the solution class we picked. Of the three we evaluated, the sensor and gate version gives the best availability data but needs equipment in every lot, and the cost, installation and privacy review put it out of reach for a nine month pilot. We went with the digital-only version instead and accepted its one real weakness: availability is calculated from capacity and reservation records rather than measured, so a confirmed reservation means the platform has set capacity aside, not that a sensor has seen an empty space.
-
-## Repository layout
-
-```
-api/                  CampusPark itself: eligibility filtering, option ranking, reservations
-integrations/permit/  Client for the Campus Identity & Permit System
-integrations/map/     Client for the Campus Map & Navigation Service
-web/                  Driver-facing interface
-docs/                 SPEC.md, TRACE.md, prompt log: notes that tie code back to the model
-tests/                Chapter 3 acceptance cases, trace check, named red tests, skeleton developer tests
-.github/workflows/    Automatic Chapter 3 acceptance checks
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip check
+$env:CAMPUSPARK_DB = Join-Path (Get-Location) 'data\demo.db'
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-The top-level folders follow the system context rather than a framework's default layout, so each external system in the model has one place in the code where it is dealt with.
+Open `http://127.0.0.1:8000`. The non-AI demo needs no API key or external database. The app
+creates the SQLite schema. Sample data are in `integrations/permit/client.py` and
+`integrations/map/client.py`. The exact package set was tested in a fresh Windows 11 x64 venv
+with Python 3.12.14. This was the same machine, not a never-used machine.
 
-## Running it
+On macOS or Linux, create the venv with `python3.12 -m venv .venv`, use `.venv/bin/python`, and
+set `export CAMPUSPARK_DB="$PWD/data/demo.db"`. Those platforms were not tested in this audit.
+The supplied lock records the tested Windows package set. See `docs/setup.md`.
 
+## Demo steps
+
+1. Start with a new database filename, such as `data/demo-nov30.db`.
+2. Enter `student01`, `Duffield Hall`, `09:00` and `2` hours on the home page.
+3. Search. Forest Home Drive appears before A Lot. Their fixture walks are 11 and 14 minutes.
+   Their starting capacities are 15 and 40.
+4. Select Forest Home Drive. Review and confirm it. The first record in a new database is
+   `RES-00001`, from `09:00` to `11:00`. Its page shows route guidance and the capacity note.
+5. Open the bookings page. Use the same driver ID and reference. The same booking appears.
+6. Open `/admin`. Use `admin01`. Add a Forest Home Drive closure from `09:00` to `11:00`.
+   The update lists the saved booking as affected. It does not delete it.
+7. Search for the same period again. Forest Home Drive is no longer offered.
+8. Try `nobody` as the driver. The app returns a clear error and grants no permit rights.
+9. Restart with the same database path. The booking remains. Fixture rules return. The route
+   cache resets, so saved-booking lookup can show a guidance warning.
+
+To show cancellation, make a separate booking whose start is later than the server's current
+local time and whose end is before midnight. Open that booking and select **Cancel booking**.
+Confirm the choice. The page changes to **Cancelled**. Search the same period again; its place
+is available again. Reopen the cancelled reference after restart; it stays cancelled. The app
+refuses cancellation at or after the start. Do not use the fixed 09:00 example for this check
+when the current time is already later than 09:00.
+
+The browser loads outside map tiles, scripts and some images. A browser without network access
+may have reduced maps or images. The backend still uses local fixtures for booking decisions.
+
+## Checks
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests --ignore=tests/test_spec_acceptance.py -v
+.\.venv\Scripts\python.exe tools/check_ch13_integration.py --out evidence/ch13
+.\.venv\Scripts\python.exe tools/check_ch13_failure_contracts.py --out evidence/ch13
+.\.venv\Scripts\python.exe tools/check_ch13_cancellation.py --out evidence/ch13
+.\.venv\Scripts\python.exe -m pytest tests/test_spec_acceptance.py -v
 ```
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/uvicorn api.main:app --reload
-```
 
-Then open http://127.0.0.1:8000. Try driver IDs `student01`, `staff01` and
-`visitor01`. They hold different permits, so they get different lots back,
-which is the point of the whole system. A blank or made-up ID gets no options
-at all, since we can't confirm a permit for it.
+The first command passed 206 cases. The first script checks 30 complete local use-case runs, two
+100-request bursts, real contract data and adapter failures. It writes results and timings.
+It uses temporary databases. It does not change a demo database.
 
-## Status
+The second script records real non-empty refusal values and the F.5 screening boundary. The
+third script records 20 future-booking cancellation cases with full and partial time overlaps.
+It records capacity before booking, after booking and after cancellation. It uses a fixed test
+clock, checks repeat cancellation and reopens each database. These are technical checks.
 
-The model is further along than the build, which is the order the course asks for.
+The last command fails 20 Chapter 3 acceptance placeholders. Their criteria remain unchanged.
+Developer tests do not prove stakeholder acceptance. One Starlette/httpx deprecation warning
+remains; it did not fail the checks.
 
-Done: business and mission analysis, operational concept, system context and hierarchy, UC.1 as use case, action, activity and sequence diagrams, the operational requirements document imported into Innoslate, and a walking skeleton that runs UC.1 end to end.
+## Model and repository
 
-The skeleton covers the success path. The permit system and the map service are fixture data, reservations live in memory and disappear on restart, and the ranking is walk time with capacity as a tie breaker rather than anything considered. Bookings are counted over the whole requested period on a single undated day, so two overlapping stays can't push a lot past its capacity.
+| Path | Model role |
+|---|---|
+| api/ | Driver/staff HTTP routes and use-case order |
+| functions/ | F.1-F.8; F.5 second-level steps; C.5.3 Capacity Ledger |
+| data/ | C.5 reservation records and SQLite schema |
+| integrations/permit/ | X.C.3 identity and permit fixture |
+| integrations/map/ | X.C.4 map and route fixture |
+| web/ | Driver and staff pages |
+| contracts/api-v1.yaml | IO contracts, version 1.3; cancellation uses IO.25/IO.26 |
+| tests/ | Functional, component, contract, integration and acceptance cases |
+| docs/traceability.md | Requirement, function, module and test links |
+| docs/prompt-log.md | Recorded provenance and gaps |
+| docs/adr/ | Build and model decisions |
 
-Chapter 3: `docs/SPEC.md` now links 13 needs to 18 stakeholder requirements through 20 acceptance cases. It contains the data and AI response contracts. Each case has a named red test. One separate test checks that the SPEC, case list, and test names agree. The acceptance tests fail on purpose at this chapter, as the lab manual requires. They do not claim that the product passed field or user tests.
-
-The Chapter 3 measures and contracts are proposed for team and stakeholder review. The SPEC records the earlier 20% search-time and 90% usable-option targets alongside the newer draft measures so the team can review the differences.
-
-Next: review these proposed criteria and implement the named checks in later chapters. The walking skeleton still uses fixtures and memory. Chapter 3 adds the specification and acceptance checks; it does not add unreviewed application behavior.
-
-## Chapter 3 checks
-
-`docs/SPEC.md` is the specification used for later prompts and build work. It is kept at the existing repository path. See `tests/acceptance_cases.json` for the full 20-case need-to-requirement mapping.
-
-```text
-python -m pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest tests/ -v
-```
-
-The Chapter 3 result is one passing trace check, the skeleton developer tests passing, and 20 deliberately failing acceptance placeholders. Each failure names its need and criterion. Replace a placeholder with a real check when that criterion is implemented; the trace check also supports passing acceptance tests.
-
-The developer tests in `tests/test_skeleton.py` only check that the skeleton does what its code says. They are not acceptance evidence, and they live in their own file so the trace check, which expects exactly the 20 named tests in `test_spec_acceptance.py`, keeps passing. `docs/TRACE.md` walks one need all the way to the code and lists what every file is there for.
-
-[GitHub Actions](https://github.com/sysen5151-fall2026/campuspark-sysen5151/actions) runs `.github/workflows/chapter3-acceptance.yml` on pushes and pull requests. It checks trace coverage, runs the developer tests, then runs the red acceptance suite. A failed acceptance test makes the job fail normally, and the run summary says which failures are expected. The workflow does not hide failures or call them passing product tests.
-
-## Team
-
-Hangting Zhu, Junjie Luo, Yixuan Zhu, Yuxin Wang
-
+The team has not supplied a project-wide license. Dependency metadata and media credits do not
+grant rights to the team's own code. See `docs/dependency_inventory.csv` and the media README.

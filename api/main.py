@@ -17,7 +17,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api import service
 from integrations.map import client as map_client
@@ -101,6 +101,11 @@ class ReserveRequest(OptionsRequest):
     search_id: Optional[str] = None    # the search whose route guidance the confirmation uses
 
 
+class CancelRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    driver_id: str = Field(min_length=1)
+
+
 class Closure(BaseModel):
     start: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     end: str = Field(pattern=r"^(([01]\d|2[0-3]):[0-5]\d|24:00)$")
@@ -133,7 +138,9 @@ def order_options(options):
 def confirmation_body(c):
     return {"confirmation": c["reservation_id"], "lot": c["lot"], "address": c["address"],
             "start": service.clock(c["start"]), "end": service.clock(c["end"]),
-            "guidance": c["guidance"], "warning": c["warning"], "note": RECORD_NOTE}
+            "guidance": c["guidance"], "warning": c["warning"], "status": c["status"],
+            "can_cancel": c["status"] == "confirmed" and c["start"] > service.current_minutes(),
+            "note": "This cancelled booking holds no capacity." if c["status"] == "cancelled" else RECORD_NOTE}
 
 
 @app.get("/")
@@ -221,6 +228,11 @@ def reserve(req: ReserveRequest):
         return {"error": "We couldn't confirm a permit for that ID, so nothing was booked."}
     if booked.get("error_kind") == "trip":
         return {"error": trip_error(booked["missing"])}
+    if booked.get("error_kind") == "request":
+        return {"error": "This request ID cannot be used for this booking. Start a new booking request."}
+    if booked.get("error_kind") == "cancelled":
+        return {"error": "This booking request was cancelled. Start a new booking request to hold a place.",
+                "reason": "cancelled"}
     if "refusal" in booked:
         return {"error": REFUSALS.get(booked["refusal"]["reason"], REFUSALS["missing_data"]),
                 "reason": booked["refusal"]["reason"]}
@@ -234,6 +246,12 @@ def find_reservation(reservation_id: str, driver_id: str):
     if found is None:
         return {"error": "No booking with that confirmation number for that driver ID."}
     return confirmation_body(found)
+
+
+@app.post("/api/reservations/{reservation_id}/cancel")
+def cancel_reservation(reservation_id: str, req: CancelRequest):
+    """SR.6: release a not-yet-started hold for the matching driver."""
+    return service.cancel(reservation_id, req.driver_id)
 
 
 @app.get("/api/admin/pools")

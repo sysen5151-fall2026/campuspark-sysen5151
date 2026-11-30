@@ -1,0 +1,30 @@
+{
+  "cases": 12,
+  "passed": 12,
+  "observed_values": 25,
+  "per_flow": {
+    "IO.20": 7,
+    "IO.21": 5,
+    "IO.22": 5,
+    "IO.13": 8
+  },
+  "nonnull_per_flow": {
+    "IO.20": 7,
+    "IO.21": 5,
+    "IO.13": 8,
+    "IO.22": 2
+  },
+  "rejected_screening_cases": 4,
+  "io13_reasons": [
+    "closed",
+    "missing_data",
+    "not_eligible",
+    "pool_full"
+  ],
+  "io22_reasons": [
+    "missing_data",
+    "pool_full"
+  ],
+  "all_assertions_passed": true,
+  "limits": "Temporary SQLite; actual Python boundaries. Not an HTTP timing sample or user acceptance. IO.20 is the existing request passed to F.5.2, not a separate serialized message. IO.22 dictionaries are observed only at C.5.3 output; F.5.1/F.5.2 invoke the notice builder with reason/message arguments. No fabricated IO.22 objects are counted."
+}

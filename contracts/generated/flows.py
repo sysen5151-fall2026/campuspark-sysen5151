@@ -3,6 +3,20 @@
 from typing import Dict, List, Optional, TypedDict
 
 
+class CancellationRequest(TypedDict, total=False):  # IO.25 (crosses the CampusPark boundary)
+    reservation_id: str
+    driver_id: str
+
+
+class CancellationResult(TypedDict, total=False):  # IO.26 (crosses the CampusPark boundary)
+    accepted: bool
+    reason: str
+    reservation_id: Optional[str]
+    status: Optional[str]
+    released: bool
+    message: str
+
+
 class Window(TypedDict, total=False):
     start: int
     end: int
@@ -65,7 +79,17 @@ class ConfirmedReservationRecord(TypedDict, total=False):  # IO.8
     end: int
     status: str
 
-ReservationRecords = List[ConfirmedReservationRecord]  # IO.18
+
+class StoredReservationRecord(TypedDict, total=False):
+    reservation_id: str
+    request_id: str
+    driver_id: str
+    pool_id: str
+    start: int
+    end: int
+    status: str
+
+ReservationRecords = List[StoredReservationRecord]  # IO.18
 
 
 class ParkingRulesAndCapacityChange(TypedDict, total=False):  # IO.10 (crosses the CampusPark boundary)
@@ -91,6 +115,8 @@ class IdentityPermitEligibility(TypedDict, total=False):  # IO.3 (crosses the Ca
     driver_id: str
     status: str
     permit: Optional[str]
+    valid_from: Optional[int]
+    valid_until: Optional[int]
 
 
 class LocationRouteRequest(TypedDict, total=False):  # IO.4 (crosses the CampusPark boundary)
@@ -150,6 +176,7 @@ class ReservationConfirmationGuidance(TypedDict, total=False):  # IO.9 (crosses 
     end: int
     guidance: Optional[str]
     warning: Optional[str]
+    status: str
 
 
 class ControlUpdateAcknowledgement(TypedDict, total=False):  # IO.11 (crosses the CampusPark boundary)

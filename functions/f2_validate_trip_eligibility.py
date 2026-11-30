@@ -67,3 +67,18 @@ def validate_trip_eligibility(parking_request: dict, *, approved_rules: dict) ->
 
 def _is_text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def permit_covers_period(eligibility, start, end):
+    """IO.3 version 1.2: explicit minutes on the same undated day must cover [start, end).
+
+    Missing, Boolean, string, or partial-period values cannot grant parking rights (1.1.3).
+    The fixture's full-day window is sample data, not a statement about a real campus permit.
+    """
+    if not isinstance(eligibility, dict):
+        return False
+    first, last = eligibility.get("valid_from"), eligibility.get("valid_until")
+    if not all(isinstance(value, int) and not isinstance(value, bool)
+               for value in (first, last, start, end)):
+        return False
+    return 0 <= first <= start < end <= last <= _DAY_END

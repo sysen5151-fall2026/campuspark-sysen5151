@@ -157,3 +157,33 @@ flow that was kept). No function, interface or requirement changed; the design r
 
 Every suite still passes (120 tests) and the 20 Chapter 3 placeholders still fail. The booking flow was
 run by hand at desktop and phone width after each change.
+
+
+## 2026-11-30 - Chapter 13 local integration review
+
+The user requested the remaining non-AI work and deferred AI credentials. Codex inspected the
+original repository, kept it unchanged, and made an isolated copy. Codex added tests before
+fixing missing permit periods, adapter errors and cross-driver replay at the HTTP boundary.
+Codex pinned the fresh environment, corrected setup and privacy statements, regenerated IO.3
+contract shapes, and recorded local integration observations. Human reviewer: pending; no team
+member is named as having reviewed this work. Evidence is in the delivered Chapter 13 audit
+files. The new source is a local copy until a separate push/merge is verified.
+
+This dated entry does not fill historical gaps. The prior log ends on October 28. Chapters 10-12
+have code and evidence artifacts, but their full prompts and named human review history are not
+present here. Three historical requirement promotions are evidenced by D1, D2 and D4. No
+countable rejected generation is recorded; the true rejected total is unknown, not asserted zero.
+
+
+## 2026-11-30 - Chapter 13 non-AI follow-up review
+
+The user asked Codex to leave AI blank, close supported gaps, list missing team material, and
+update the Word and PDF report. Codex checked the Chapter 13 requirements against the evidence.
+Codex distinguished a booking that starts in the future from work deferred to a future release.
+That check led to the SR.6 cancellation implementation and its separate verification work.
+Codex also added non-null failure-contract observations, checked all 14 Commons sources,
+updated photo credits, and expanded exact requirement-to-test references. The final run files
+state which checks passed and their limits. The 20 old acceptance placeholders were not rewritten.
+
+Human reviewer: pending. The equal-share contribution table assigns work; it does not identify
+a completed human review. No historical review or rejection count was reconstructed.

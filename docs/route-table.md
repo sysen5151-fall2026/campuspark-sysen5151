@@ -21,6 +21,7 @@ model (UC.1 Driver Finds and Reserves Campus Parking, UC.2 Maintain Parking Rule
 | 6 | `GET /admin` | Parking Administrator opens the staff console | serves `web/admin.html` | UC.2 | |
 | 7 | `GET /api/admin/pools` | staff console load | IO.17 now in force | UC.2 | the administrator reviews current controls |
 | 8 | `POST /api/admin/controls` | "Apply change" | F.1, then F.7 | UC.2 | change applied, acknowledged (IO.11), affected bookings reported (IO.12) |
+| 9 | `POST /api/reservations/{id}/cancel` | "Cancel booking" on the booking page | F.8, C.5 SQLite store | UC.3 | Match driver and reference, require a future start, change status once, release the full hold, return IO.26 |
 
 Not entry points: `/static/` serves the stylesheet both pages load; `integrations/` is reached only
 through rows 3 and 4; `tools/gen_stubs.py` is a developer tool.
@@ -37,7 +38,8 @@ None. UC.2 was planned at the first audit and now has rows 6 to 8.
 
 ## Reconciling the counts
 
-Two use cases in the model, thirteen entry points: ten on UC.1 (five pages and five data routes) and three on UC.2. Every function F.1 to
-F.7 is reached from at least one route. The Chapter 2 helpers that duplicated the rules
+Three use cases have entry points: ten on UC.1, three on UC.2, and the added cancellation route
+on UC.3. UC.3 reuses the booking page. Every function F.1 to F.8 is reached from at least one route.
+The Chapter 2 helpers that duplicated the rules
 (`api/eligibility.py`, `api/ranking.py`, `api/reservations.py`) were removed when the routes moved
 onto `functions/`.

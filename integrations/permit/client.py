@@ -7,9 +7,9 @@ fixture data.
 
 # Three permit types, enough to show that eligibility actually filters.
 FIXTURE_PROFILES = {
-    "student01": {"driver_id": "student01", "name": "Student driver", "permit": "student"},
-    "staff01": {"driver_id": "staff01", "name": "Staff driver", "permit": "staff"},
-    "visitor01": {"driver_id": "visitor01", "name": "Visitor", "permit": "visitor"},
+    "student01": {"driver_id": "student01", "name": "Student driver", "permit": "student", "valid_from": 0, "valid_until": 1440},
+    "staff01": {"driver_id": "staff01", "name": "Staff driver", "permit": "staff", "valid_from": 0, "valid_until": 1440},
+    "visitor01": {"driver_id": "visitor01", "name": "Visitor", "permit": "visitor", "valid_from": 0, "valid_until": 1440},
 }
 
 
@@ -36,5 +36,8 @@ def identity_and_permit_eligibility(validation_request):
     driver_id = (validation_request or {}).get("driver_id")
     profile = validate(driver_id)
     if profile is None:
-        return {"driver_id": driver_id, "status": "unknown", "permit": None}
-    return {"driver_id": driver_id, "status": "eligible", "permit": profile["permit"]}
+        return {"driver_id": driver_id, "status": "unknown", "permit": None,
+                "valid_from": None, "valid_until": None}
+    # Synthetic full-day rights on the demo's one undated day. No real permit expiry is inferred.
+    return {"driver_id": driver_id, "status": "eligible", "permit": profile["permit"],
+            "valid_from": profile.get("valid_from"), "valid_until": profile.get("valid_until")}

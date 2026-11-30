@@ -55,9 +55,9 @@ def commit_capacity_hold(eligible_booking_request: EligibleBookingRequest, *, ap
     raise NotImplementedError
 
 
-def provide_confirmation_and_route_guidance(confirmed_record: ConfirmedReservationRecord, route_guidance_data: RouteGuidanceData, *, approved_rules: ApprovedParkingRules) -> ReservationConfirmationGuidance:
+def provide_confirmation_and_route_guidance(confirmed_record: StoredReservationRecord, route_guidance_data: RouteGuidanceData, *, approved_rules: ApprovedParkingRules) -> ReservationConfirmationGuidance:
     """provideConfirmationAndRouteGuidance /internal/f6/provide-confirmation-and-route-guidance. F.6 Provide Confirmation and Route Guidance (1.4.1.6, 1.4.1.10). Produces IO.9.
-    confirmed_record = IO.8 (input); route_guidance_data = IO.16 (input); approved_rules = IO.17 (control).
+    confirmed_record = IO.8/IO.18 (input); route_guidance_data = IO.16 (input); approved_rules = IO.17 (control).
     Implemented in functions/f6_provide_confirmation_and_route_guidance.py."""
     raise NotImplementedError
 
@@ -66,5 +66,12 @@ def report_reservations_and_affected_bookings(reservation_records: ReservationRe
     """reportReservationsAndAffectedBookings /internal/f7/report-reservations-and-affected-bookings. F.7 Report Reservations and Affected Bookings (1.4.1.7, 1.4.1.11). Produces IO.11 and IO.12.
     reservation_records = IO.18 (input); control_change_result = IO.19 (input); approved_rules = IO.17 (control).
     Implemented in functions/f7_report_reservations_and_affected_bookings.py."""
+    raise NotImplementedError
+
+
+def cancel_future_booking(cancellation_request: CancellationRequest, *, current_minutes: int, reservation_store: Any) -> CancellationResult:
+    """cancelFutureBooking /internal/f8/cancel-future-booking. F.8 Cancel Future Booking (SR.6). Updates saved status and returns IO.26.
+    cancellation_request = IO.25 (input); current_minutes = trusted-server-clock (control). mechanism: reservation_store.
+    Implemented in functions/f8_cancel_future_booking.py."""
     raise NotImplementedError
 

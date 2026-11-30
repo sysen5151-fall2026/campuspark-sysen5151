@@ -1,0 +1,686 @@
+[
+  {
+    "path": ".github/workflows/chapter3-acceptance.yml",
+    "sha256": "5ee69d51d190dfbac13232a3bea656f59c6b350511675142555cb49ead17c273",
+    "baseline_sha256": "28932fc91b8612f2d1ac2c0f21eed46a6d5b31afa19cccca8560c0d8635d81ce",
+    "change": "modified"
+  },
+  {
+    "path": ".github/workflows/tests.yml",
+    "sha256": "bb0ea05e524d4e56904a53903fc9b00d646ccc5aa165531b8fc517ec4627eccf",
+    "baseline_sha256": "62608f8fc097e5b9322cb55b3691230b8db9fff1a189e20e791a535f2236c78b",
+    "change": "modified"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "9cb12bc3f0ac38685998135111deaa564a3369b8fd045f07a9d2aad9a0170024",
+    "baseline_sha256": "9cb12bc3f0ac38685998135111deaa564a3369b8fd045f07a9d2aad9a0170024",
+    "change": "unchanged"
+  },
+  {
+    "path": "api/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "api/main.py",
+    "sha256": "6ee87bfb4fa56440364878d963efd2b23a1641fd11314e2fb26be39dd96109db",
+    "baseline_sha256": "f8cebbf8e47bd7dcd7548e9390e686586c978ccfe04fccaad1754c75dca4aa06",
+    "change": "modified"
+  },
+  {
+    "path": "api/service.py",
+    "sha256": "885d80f478a49d50bcd6f7d52d7374f3feabcb4cb65ef6ebbf5427c6143a3d23",
+    "baseline_sha256": "81c2ab1f187b576af2a11661f84d110ff67760d031a9085590e01ddee3b34af0",
+    "change": "modified"
+  },
+  {
+    "path": "contracts/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "contracts/api-v1.yaml",
+    "sha256": "0de515cfdc464faea0be694eb016bb1c7c4139775cc0e7eaf07ba7aa1cdc6036",
+    "baseline_sha256": "379ac61c347e29edd19d8f8e49cc8729b312dd8ca8d0e84ec25d8ffe56c07fb6",
+    "change": "modified"
+  },
+  {
+    "path": "contracts/generated/__init__.py",
+    "sha256": "b26e99af2dd0b8c9d87c0612008163ca7342cedec1b162e089a3b9bd2cc3a7e5",
+    "baseline_sha256": "b26e99af2dd0b8c9d87c0612008163ca7342cedec1b162e089a3b9bd2cc3a7e5",
+    "change": "unchanged"
+  },
+  {
+    "path": "contracts/generated/flows.py",
+    "sha256": "777bf6c1e42d660e5fd327b3b9e4b88aded5df910cfe2e9feda7bc0a1f3cab4f",
+    "baseline_sha256": "5c479d1495f84999e83985e2a8d3117696142c783e70ec17570994a0d149ed0c",
+    "change": "modified"
+  },
+  {
+    "path": "contracts/generated/stubs.py",
+    "sha256": "77f23a4a7e6af08933363aeb01887cbd73930226826d7a6f59e199245fd796a0",
+    "baseline_sha256": "c60d39edf5ec9e5dd8867975f5eccc1b02d3c7e92f9d201f0a88a2d61976fc90",
+    "change": "modified"
+  },
+  {
+    "path": "data/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "data/reservation_db.py",
+    "sha256": "8259b8ccf3d39bfaafc4bd436f99bcc096621662ac7a1120a43089cc87092b69",
+    "baseline_sha256": "b11bcddcd1df5988c023a850ad4ca1b25181736c61f0d9af6e7140936ed180e6",
+    "change": "modified"
+  },
+  {
+    "path": "data/schema.sql",
+    "sha256": "7bc806ee7d37ffaa515df4209153b3b97aa3b06d32f99a7cfb4570104baf1488",
+    "baseline_sha256": "5a6e1a9f2c85f95337214763783b71cf7142ebcd4acc1f1786f79f3c9f1c59a8",
+    "change": "modified"
+  },
+  {
+    "path": "docs/adr/0001-initial-toolchain.md",
+    "sha256": "a447f6b7c742fd58a1dc8c334ba8a8382166ef594d8647545bb4be2af3a92a2b",
+    "baseline_sha256": "a447f6b7c742fd58a1dc8c334ba8a8382166ef594d8647545bb4be2af3a92a2b",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0002-stores-are-injected-not-contract-fields.md",
+    "sha256": "15533e8cdad0c9b0dec5b17676172d748c0d8e4e45ea217b839cc69f3c73b2c2",
+    "baseline_sha256": "15533e8cdad0c9b0dec5b17676172d748c0d8e4e45ea217b839cc69f3c73b2c2",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0003-f4-receives-reservation-records.md",
+    "sha256": "59d14b4c0f654d8b88200732c6b8b4e58916c092d277b0a5db982186003ec352",
+    "baseline_sha256": "59d14b4c0f654d8b88200732c6b8b4e58916c092d277b0a5db982186003ec352",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0004-sqlite-for-reservation-records.md",
+    "sha256": "13dff18f776ed0144f04179134e349487d80eb23978f8766f1e60f97af039160",
+    "baseline_sha256": "13dff18f776ed0144f04179134e349487d80eb23978f8766f1e60f97af039160",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0005-no-model-adapter-until-the-model-has-the-function.md",
+    "sha256": "86099cf84e869b68d9d7c1639960bce35ebdac29428c64c3bec5436f75a4a9dd",
+    "baseline_sha256": "86099cf84e869b68d9d7c1639960bce35ebdac29428c64c3bec5436f75a4a9dd",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0006-direct-ledger-commit.md",
+    "sha256": "e56fd19ca2c87c77289def532bd8a67785c2dccbe58fdf8c3a80719663446b9c",
+    "baseline_sha256": "e56fd19ca2c87c77289def532bd8a67785c2dccbe58fdf8c3a80719663446b9c",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/adr/0007-complete-permit-period-and-failure-boundaries.md",
+    "sha256": "1850112f870065fc34dec1a3f22876e3d8404357a68169b940eba93fe4cd91f4",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/adr/0008-protect-cross-driver-request-id-replay.md",
+    "sha256": "c3319fc5deca71fad88720201c6f1a73404630d48ffbcee2a1b57fb052a23b13",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/adr/0009-future-booking-cancellation.md",
+    "sha256": "ca5c175bd5733d24a9b8c6a4302e4546dea0d06e996908644ac216cbe3803938",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/ch13-clean-machine-check.md",
+    "sha256": "5a91d493026721f8d0858d8ec54e5f5e50e943d4546b19521b3714ede89c8d60",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/dependency_inventory.csv",
+    "sha256": "6f2db549296c2daa1131752322a0e55709229283d2407300ecbcab4c7bb3af0b",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/deployment.md",
+    "sha256": "fd0cdff956f1759598cd136ad695105e33c4932028272ae816aa8578689f7b63",
+    "baseline_sha256": "dbb2fc81327988c1932d825f7d8ccdf3f901fc50fd6738ba2f5695f9df45c4d2",
+    "change": "modified"
+  },
+  {
+    "path": "docs/deviation-log.md",
+    "sha256": "8dbba6470c9bdc0db9a74886eea15b9043cc27536ac90ce669fb705abe0ffdb4",
+    "baseline_sha256": "b8ceb4d190e397ffecb107aec71f104a30dab5dbc4b977b3a2d358f53bf870fe",
+    "change": "modified"
+  },
+  {
+    "path": "docs/media-credits.md",
+    "sha256": "2db4bc1d7df5e5cb2ee92e18e50c8be2d263c3b3bbc470d6358361ed1473789c",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/prompt-log.md",
+    "sha256": "9f4643aaf6d86874998b0d4298ca910afed0204d107a80af998ce0f54afaee9e",
+    "baseline_sha256": "7898f0bb95f6ca116a8374aba0eeedec75ce19449653bc4c7416af6d742e8764",
+    "change": "modified"
+  },
+  {
+    "path": "docs/reservation-subsystem-spec.md",
+    "sha256": "a584b0280d4bcad236e65cb81b470fa5903602c4fa8224fed0fdc94ebe196158",
+    "baseline_sha256": "a584b0280d4bcad236e65cb81b470fa5903602c4fa8224fed0fdc94ebe196158",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/risks.md",
+    "sha256": "63dc67f92baeeb03ad616096a30e1b1bfc0d36afdea359ef78e37559faee61c6",
+    "baseline_sha256": "63dc67f92baeeb03ad616096a30e1b1bfc0d36afdea359ef78e37559faee61c6",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/route-table.md",
+    "sha256": "1e44f322c72e8b251e0d1556b184b58db4b1701e0df3c5b920135a3aa21591ca",
+    "baseline_sha256": "4c45cf7221d00dd0487448175ca7bc546d3917b5cf93a003d9ba80f6b4dcd8ba",
+    "change": "modified"
+  },
+  {
+    "path": "docs/setup.md",
+    "sha256": "8e67cadd8e9ba636f770c40bed8dd6487fec2043794c88ba13496556d9ebebca",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "docs/SPEC.md",
+    "sha256": "61e6d783cdcfc52888ee116f214f52517aed26499c5f9f715995ea756bdf5d77",
+    "baseline_sha256": "3aedcd5c4cf0654ea235005e03b196e3daabf03814923e1b05693951e2304ebc",
+    "change": "modified"
+  },
+  {
+    "path": "docs/TRACE.md",
+    "sha256": "0116f41c2bef303616a353403ea2ae33f7abd181698e6ef000e2fdfe4d8da5ff",
+    "baseline_sha256": "0116f41c2bef303616a353403ea2ae33f7abd181698e6ef000e2fdfe4d8da5ff",
+    "change": "unchanged"
+  },
+  {
+    "path": "docs/traceability.md",
+    "sha256": "ebf377b9522d56c86092cf9106b541f764b78aa43618ac8f7e3db68890ab9e71",
+    "baseline_sha256": "682744bb9fab116069929e80afc8cd5e7f3226d340dff746dcdac3e98ef4bdd7",
+    "change": "modified"
+  },
+  {
+    "path": "functions/__init__.py",
+    "sha256": "ac5c33bdd3ffef15e9e5c3c50157a6a9ad24169911bc182ea6ec8e40a72b5d03",
+    "baseline_sha256": "ac5c33bdd3ffef15e9e5c3c50157a6a9ad24169911bc182ea6ec8e40a72b5d03",
+    "change": "unchanged"
+  },
+  {
+    "path": "functions/f1_apply_parking_controls.py",
+    "sha256": "8454aca4bd956ce3c76e8756f28666e12dfb5f6ef01aacbbeb1c43023056748f",
+    "baseline_sha256": "8454aca4bd956ce3c76e8756f28666e12dfb5f6ef01aacbbeb1c43023056748f",
+    "change": "unchanged"
+  },
+  {
+    "path": "functions/f2_validate_trip_eligibility.py",
+    "sha256": "6f530883bb868ab0af68f62ee89fe53fe50e3af3061c863f7a3a65a4a6e1a5ff",
+    "baseline_sha256": "034005b86521b0f4552b773603a70428564667b28b24bea9e493f48bfbfe8bf6",
+    "change": "modified"
+  },
+  {
+    "path": "functions/f3_gather_lot_location_and_route_data.py",
+    "sha256": "f6c82023548e9440c34841067866499690f456a31577260a146cb90086ffcc6b",
+    "baseline_sha256": "0b1cd5a60be62e5bd3e2528e6c8ba02b58f7c04ef83aa6e4359783b073a40827",
+    "change": "modified"
+  },
+  {
+    "path": "functions/f4_present_eligible_parking_options.py",
+    "sha256": "c74084698d414afec9b79b4d4028ba89ca7ad6448d84fbbf55b6af9814111e1b",
+    "baseline_sha256": "e13463f0bc8614254a0346964f82fb17fbe02fb45762b4a0b430b78275b1fd63",
+    "change": "modified"
+  },
+  {
+    "path": "functions/f5_3_commit_capacity_hold.py",
+    "sha256": "9e3eab5ec6bb61d3f059b2e258794d69befdaf56258b79b5b36dc98c51b402e8",
+    "baseline_sha256": "9e3eab5ec6bb61d3f059b2e258794d69befdaf56258b79b5b36dc98c51b402e8",
+    "change": "unchanged"
+  },
+  {
+    "path": "functions/f5_recheck_and_record_reservation.py",
+    "sha256": "23f0dfce8f6418ddb3fdc8d14791ada99fd213f789cbf61508f623af14c63b8a",
+    "baseline_sha256": "aa0023e2a3bb9071f99bda78edef7bc28ef5d5ed79b0817df3e987e89b2741cf",
+    "change": "modified"
+  },
+  {
+    "path": "functions/f6_provide_confirmation_and_route_guidance.py",
+    "sha256": "7b6ccb009e40bd684447fec320faf7f8c328b0d214f2b71d9760c44c9848fefb",
+    "baseline_sha256": "a0e17f44b76450ec325b2e747fdd7cc8f2b95a86153f94167c38453585bb970d",
+    "change": "modified"
+  },
+  {
+    "path": "functions/f7_report_reservations_and_affected_bookings.py",
+    "sha256": "38c95d74a3562e8db66f3dc941618bbc506f5f1b5a2ef0329b60863f389c58a9",
+    "baseline_sha256": "38c95d74a3562e8db66f3dc941618bbc506f5f1b5a2ef0329b60863f389c58a9",
+    "change": "unchanged"
+  },
+  {
+    "path": "functions/f8_cancel_future_booking.py",
+    "sha256": "e1ae2731356929835bd95829df03640fd01ade82a55c39b4c465031d9899139e",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "integrations/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "integrations/map/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "integrations/map/client.py",
+    "sha256": "6bd519bde52fcfc307dff588249e3f706c09aa5c00759079e8c40535a06c559c",
+    "baseline_sha256": "6bd519bde52fcfc307dff588249e3f706c09aa5c00759079e8c40535a06c559c",
+    "change": "unchanged"
+  },
+  {
+    "path": "integrations/permit/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "unchanged"
+  },
+  {
+    "path": "integrations/permit/client.py",
+    "sha256": "8e54f2011b795970403fb8ae00defcbc2f47c20336ff3301b61c5d14b06f94a8",
+    "baseline_sha256": "4a8b2c6dd4cebae269ea031e5389ce68afe7545e1c589fd198a2f2fe43a08e91",
+    "change": "modified"
+  },
+  {
+    "path": "prompts/2026-10-26-c5-3-capacity-ledger.md",
+    "sha256": "724f3d1c74a48e33ea7adec9b09e7b23726d6bffe7d4080f71bc269c5a590d32",
+    "baseline_sha256": "724f3d1c74a48e33ea7adec9b09e7b23726d6bffe7d4080f71bc269c5a590d32",
+    "change": "unchanged"
+  },
+  {
+    "path": "README.md",
+    "sha256": "819ff743d80c3d8043a029cb071440c295793803b5a93d97ef94a94e08b9c8e4",
+    "baseline_sha256": "5a41b2b8fc0f620755640a21f902903f5a7e1f2de794b48b1c874da306befdea",
+    "change": "modified"
+  },
+  {
+    "path": "requirements-dev.txt",
+    "sha256": "34ce60d26de1bbc0af97c210fef6be42c1cc6e84d7d604940ab76e2295ffe596",
+    "baseline_sha256": "a71afc809341d2090658ac2ac61d26b56374f98b629bea475f856a7a656e3a43",
+    "change": "modified"
+  },
+  {
+    "path": "requirements-lock.txt",
+    "sha256": "a21c6963cafd632029a21c952dec48576066d61c7ff0e35be6d8e92ae9b53383",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "4bf699aaf46a4ddafa33408457dfa66de0219e44c8bf3b4d86e0d08f82bd02c3",
+    "baseline_sha256": "65957335f228689acab73ad6e36553c6dcc734dca58596b657bd0d69ff80d223",
+    "change": "modified"
+  },
+  {
+    "path": "tests/acceptance_cases.json",
+    "sha256": "6ca2d98755055666f30af18191f9a9251a7f6303abc63c41d2f947b9055c6e1d",
+    "baseline_sha256": "6ca2d98755055666f30af18191f9a9251a7f6303abc63c41d2f947b9055c6e1d",
+    "change": "unchanged"
+  },
+  {
+    "path": "tests/test_c5_3_capacity_ledger.py",
+    "sha256": "ea171bfa1250d7bf27812d006378296e4653c84a847a009eff646295569ac686",
+    "baseline_sha256": "ea171bfa1250d7bf27812d006378296e4653c84a847a009eff646295569ac686",
+    "change": "unchanged"
+  },
+  {
+    "path": "tests/test_c5_3_promoted_requirements.py",
+    "sha256": "6929a14cad2781ec4bf05d83f6568750ea0276e55d351edcd9fb69c5053ed12c",
+    "baseline_sha256": "6929a14cad2781ec4bf05d83f6568750ea0276e55d351edcd9fb69c5053ed12c",
+    "change": "unchanged"
+  },
+  {
+    "path": "tests/test_cancellation.py",
+    "sha256": "083b9eb945a7f078451a296bf258efeeeed3c9c8f4fef20249546ec4a26e6f0a",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tests/test_contract_conformance.py",
+    "sha256": "a5963ea1c5e75bec46b06a98b8505da76e6369cfa62c80ba550dd0e26bc2f239",
+    "baseline_sha256": "3bcf93512671334e64fba5bbddd81d5d75268cb3b2e90ac5c2f213816954a0bd",
+    "change": "modified"
+  },
+  {
+    "path": "tests/test_data_access.py",
+    "sha256": "210149e3e1992f5911d9052584cc716590d3dbc7c4eab54268468658b4f9582d",
+    "baseline_sha256": "df86d1acf3e936a5c48d56180563f13af496df4c384cf5d589aba68de3eebef9",
+    "change": "modified"
+  },
+  {
+    "path": "tests/test_f5_second_level.py",
+    "sha256": "b841c1ecc919264d0169a12d99769b4ea80b2031ccbbecf1300c10410ad2e5d0",
+    "baseline_sha256": "6643a74ccc3ea55711d60b7920464b9864a41b82a7d8ef0eac3faaed53f2d28f",
+    "change": "modified"
+  },
+  {
+    "path": "tests/test_failure_contracts.py",
+    "sha256": "a60947a2dcc6e2e7a6c99bf715c2b2632d42e611677db0b9cc00dc8aaab4a47c",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tests/test_functional_requirements.py",
+    "sha256": "c89db3ddafd860649c2f6e90baf7a1a81c6f6fe64d3569e3ea0e322f0b09465c",
+    "baseline_sha256": "743da26b92575616c71dccb10206bb41bf16d0e3d4d5f3492d42d7c370158130",
+    "change": "modified"
+  },
+  {
+    "path": "tests/test_integration_boundaries.py",
+    "sha256": "3761b25d8348f62b63746b160ae1259598ef998566e478390f2862c61d9ec56a",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tests/test_skeleton.py",
+    "sha256": "71dd37656ed22b336839e54a5bb0179401fb6a593008d102bb524a7c76c87929",
+    "baseline_sha256": "71dd37656ed22b336839e54a5bb0179401fb6a593008d102bb524a7c76c87929",
+    "change": "unchanged"
+  },
+  {
+    "path": "tests/test_spec_acceptance.py",
+    "sha256": "cfe271e2c58848471b0d6b16705e2844ff88b3ceefda09a360e559114f1c260c",
+    "baseline_sha256": "cfe271e2c58848471b0d6b16705e2844ff88b3ceefda09a360e559114f1c260c",
+    "change": "unchanged"
+  },
+  {
+    "path": "tests/test_spec_coverage.py",
+    "sha256": "13ef786ea7233ffb3f33cfdc1ed7591558742700e3d04f43b05c042966150d3e",
+    "baseline_sha256": "13ef786ea7233ffb3f33cfdc1ed7591558742700e3d04f43b05c042966150d3e",
+    "change": "unchanged"
+  },
+  {
+    "path": "tools/check_ch13_cancellation.py",
+    "sha256": "7498acbb400dd9fbb1924a90a9bca6f2fbb2e483885e536681afe73af802a044",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tools/check_ch13_failure_contracts.py",
+    "sha256": "c7c4f5868b3cb533db4d5f759a30c6ba358bd160c1c16d8c870bb30fdebd2189",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tools/check_ch13_integration.py",
+    "sha256": "8f9325a52ebf7a860b96c340b4264ceefc41fd31ea34962447d93c7eef0ae439",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "tools/gen_stubs.py",
+    "sha256": "c8b40c95e10bf38dc3600dd42af11a45b346ea2ee3dc9d1c6e61c0e89717bfa0",
+    "baseline_sha256": "c8b40c95e10bf38dc3600dd42af11a45b346ea2ee3dc9d1c6e61c0e89717bfa0",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/404.html",
+    "sha256": "fd151913aaeb056e823cd1a0ac396d617994670e84feb1e418fcd39c0db1d55e",
+    "baseline_sha256": "fd151913aaeb056e823cd1a0ac396d617994670e84feb1e418fcd39c0db1d55e",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/admin.html",
+    "sha256": "bb9567ba676c33e057c40dc8a87be3893132ec624c28dd4f52d066a20710f03d",
+    "baseline_sha256": "bb9567ba676c33e057c40dc8a87be3893132ec624c28dd4f52d066a20710f03d",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/booking.html",
+    "sha256": "3f649ff03e9b94639f28a04a36492543219b2015270b67e50a95025054a61a89",
+    "baseline_sha256": "3f649ff03e9b94639f28a04a36492543219b2015270b67e50a95025054a61a89",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/bookings.html",
+    "sha256": "c0c13a2c3d5aeb52739b51edb538168a9ee788beb671e630866061c0656d7e2f",
+    "baseline_sha256": "c0c13a2c3d5aeb52739b51edb538168a9ee788beb671e630866061c0656d7e2f",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/DESIGN.md",
+    "sha256": "8145fcc968c36464b4081a4996d3d3f0b5d5491c0d36dc5e04e7d66315990be1",
+    "baseline_sha256": "8145fcc968c36464b4081a4996d3d3f0b5d5491c0d36dc5e04e7d66315990be1",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/find.html",
+    "sha256": "f4078605b8af9e451eb96fc0b2d7427b09f273d1fbb3635092da2d147edcd2e4",
+    "baseline_sha256": "f4078605b8af9e451eb96fc0b2d7427b09f273d1fbb3635092da2d147edcd2e4",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/index.html",
+    "sha256": "8ae02b0e1210280361e41b35539be7a664c8402d53021dad4d99c3cea967b734",
+    "baseline_sha256": "8ae02b0e1210280361e41b35539be7a664c8402d53021dad4d99c3cea967b734",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/README.md",
+    "sha256": "3689d533aceadcb8f0dee4b1afb47c58bbbf1dba21381ed3d4e4ec457514d237",
+    "baseline_sha256": "ef83d8284dc6da44697d8e4f005a488ee8d86a280d3c085e7947b1a438400933",
+    "change": "modified"
+  },
+  {
+    "path": "web/review.html",
+    "sha256": "1cb2b74184d27f639e6ec5a8884fcbbcd100bd923cfc96c1a118149d94206d65",
+    "baseline_sha256": "02e56db0ea295289a3fc73a6d1c858dd8ebf276435f90b5d4c7c3e671b010fc2",
+    "change": "modified"
+  },
+  {
+    "path": "web/static/admin.js",
+    "sha256": "0d54c39fd7e2327ee2b8faca2b74eb2a3d4ea07e415329a0dc234cc415fc0f76",
+    "baseline_sha256": "0d54c39fd7e2327ee2b8faca2b74eb2a3d4ea07e415329a0dc234cc415fc0f76",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/booking.js",
+    "sha256": "52a97ac4de8c8300a8ec0fdeda6882602e28f5cf64ac4a55fd82190e42c53f55",
+    "baseline_sha256": "e7bd4ae33c5876a1efe6ba2f560caa6aef110212c4ac70bea665fab029ba5b39",
+    "change": "modified"
+  },
+  {
+    "path": "web/static/common.js",
+    "sha256": "ff406034c9791804d426eb71ddf6ae65b75be8e78848e04c2d74a4073198f9da",
+    "baseline_sha256": "b5c03e134f3acabdef6fa2e39a16761fe3abd9cb5179b8061dce6537f76ab8de",
+    "change": "modified"
+  },
+  {
+    "path": "web/static/find.js",
+    "sha256": "ed90527fa61c2ec47c1096a8f08358d9e6d075805cea3fff5eb60e095702f4cb",
+    "baseline_sha256": "ed90527fa61c2ec47c1096a8f08358d9e6d075805cea3fff5eb60e095702f4cb",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/fx.js",
+    "sha256": "708d5a930c61b366769d28fff19ffd361d5b11c92eb5a65e5e4ddaa29ae59054",
+    "baseline_sha256": "708d5a930c61b366769d28fff19ffd361d5b11c92eb5a65e5e4ddaa29ae59054",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/home.js",
+    "sha256": "70ae500c59430e21c3da00fb7b49910f3127a9cfa9eede1cb5b33d0483c99d6f",
+    "baseline_sha256": "ab4410972a2481f64ff32931d331e793aefe526c265a5e965a15d93c3c90961d",
+    "change": "modified"
+  },
+  {
+    "path": "web/static/icon-180.png",
+    "sha256": "af340766a2cd9b9986d030a4a576727a1346b95ecbcc89e2ba85ce33e4b0ae5f",
+    "baseline_sha256": "af340766a2cd9b9986d030a4a576727a1346b95ecbcc89e2ba85ce33e4b0ae5f",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/icon-192.png",
+    "sha256": "d1d0f5e640320b863d1d503c8ad228526e87f8e5a2d52dd8daee1c1a2dd73306",
+    "baseline_sha256": "d1d0f5e640320b863d1d503c8ad228526e87f8e5a2d52dd8daee1c1a2dd73306",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/icon-512.png",
+    "sha256": "d43f7822c8cb9c84a50de6d5eeed5dca08a6e101ee25caef46af154a50b08989",
+    "baseline_sha256": "d43f7822c8cb9c84a50de6d5eeed5dca08a6e101ee25caef46af154a50b08989",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/icon.svg",
+    "sha256": "2f97e32cd995f6b6ef69bba10513f0b4edc88c9b850b3e55a93ef6ee225fa411",
+    "baseline_sha256": "2f97e32cd995f6b6ef69bba10513f0b4edc88c9b850b3e55a93ef6ee225fa411",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/manifest.json",
+    "sha256": "829a6f84a156adfc378fb63e5b4c63e58fedaafc0eff43489d93c4bc145b125b",
+    "baseline_sha256": "829a6f84a156adfc378fb63e5b4c63e58fedaafc0eff43489d93c4bc145b125b",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/count-800.avif",
+    "sha256": "d787887a97ea3282ad094699c4f7baa4c7ccbe29f34938c819bf508dffea844c",
+    "baseline_sha256": "d787887a97ea3282ad094699c4f7baa4c7ccbe29f34938c819bf508dffea844c",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/count-800.webp",
+    "sha256": "1707ed8f252466b4ce9ed9d85d44d352b72037351fa509baf6539d51ec514d35",
+    "baseline_sha256": "1707ed8f252466b4ce9ed9d85d44d352b72037351fa509baf6539d51ec514d35",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/count-bg.jpg",
+    "sha256": "9d300dd31d0dbcd6916955a886848c724911a55e3dba82aa9805f7e23f44531b",
+    "baseline_sha256": "9d300dd31d0dbcd6916955a886848c724911a55e3dba82aa9805f7e23f44531b",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/count.jpg",
+    "sha256": "519a1e25808ecd3606b67e28bdfbab5fd033a2eca8a2e8e5cff870510fc59803",
+    "baseline_sha256": "519a1e25808ecd3606b67e28bdfbab5fd033a2eca8a2e8e5cff870510fc59803",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/generation-prompts.json",
+    "sha256": "8f46bbcd3cf4485f377d54b3a7cb6ba51b8a94f88209c6e27e42072b6941b5cf",
+    "baseline_sha256": "8f46bbcd3cf4485f377d54b3a7cb6ba51b8a94f88209c6e27e42072b6941b5cf",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/held-800.avif",
+    "sha256": "109a785d77fc1892042189d7d21203487ecfd053374c64a12c1516466a48fc2d",
+    "baseline_sha256": "109a785d77fc1892042189d7d21203487ecfd053374c64a12c1516466a48fc2d",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/held-800.webp",
+    "sha256": "637a4aa075becd087371f4ec9a0c3fe8ab19c96b8c36393382d04860aca541ad",
+    "baseline_sha256": "637a4aa075becd087371f4ec9a0c3fe8ab19c96b8c36393382d04860aca541ad",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/held-bg.jpg",
+    "sha256": "52cf6e266c0609bf277baba35191ed7fb68bc30b5207662b10a1976735bf8c89",
+    "baseline_sha256": "52cf6e266c0609bf277baba35191ed7fb68bc30b5207662b10a1976735bf8c89",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/held.jpg",
+    "sha256": "783940090b5cbd8222dbee1054d2e220f25e8d24e83a7dedcba5885aa6438b99",
+    "baseline_sha256": "783940090b5cbd8222dbee1054d2e220f25e8d24e83a7dedcba5885aa6438b99",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/hero-autumn.avif",
+    "sha256": "f2d78c161b22d05f9920732027056cc9f538e780522877da8d5d3be45d03a6c4",
+    "baseline_sha256": "f2d78c161b22d05f9920732027056cc9f538e780522877da8d5d3be45d03a6c4",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/hero-autumn.jpg",
+    "sha256": "297ee3b0a92cf484c7afd2d3daa4d331c219aad3577dd7b9d7b1251e4453cae9",
+    "baseline_sha256": "297ee3b0a92cf484c7afd2d3daa4d331c219aad3577dd7b9d7b1251e4453cae9",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/hero-autumn.webp",
+    "sha256": "6194c1fe3c219fb94069b474e0044582319ec2a6c8ead087bc70e9948aa360ef",
+    "baseline_sha256": "6194c1fe3c219fb94069b474e0044582319ec2a6c8ead087bc70e9948aa360ef",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/og.jpg",
+    "sha256": "80e03d96526255bd8fd4d6dce984e75b7eed2e028e619d5651662fd78da20ae1",
+    "baseline_sha256": "80e03d96526255bd8fd4d6dce984e75b7eed2e028e619d5651662fd78da20ae1",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/permit-800.avif",
+    "sha256": "58a134ce5a3e27fedf6add3c08915fc967a623631112c30ef0d965dfbcac1dc1",
+    "baseline_sha256": "58a134ce5a3e27fedf6add3c08915fc967a623631112c30ef0d965dfbcac1dc1",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/permit-800.webp",
+    "sha256": "7f31b9e46d332328330f17620849e34edfa17ba594d9ecedc3481a2b81440fa9",
+    "baseline_sha256": "7f31b9e46d332328330f17620849e34edfa17ba594d9ecedc3481a2b81440fa9",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/permit-bg.jpg",
+    "sha256": "d7d220b9add6cd2f4a45d1b60db1e007b4a07241e0c81a55b5b64a82f6f863c0",
+    "baseline_sha256": "d7d220b9add6cd2f4a45d1b60db1e007b4a07241e0c81a55b5b64a82f6f863c0",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/permit.jpg",
+    "sha256": "1bead651ccd8de9322a3380c11259523f693810d2172ce0fe3054fb9e2fb7a54",
+    "baseline_sha256": "1bead651ccd8de9322a3380c11259523f693810d2172ce0fe3054fb9e2fb7a54",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/media/README.md",
+    "sha256": "b5e541c4d039835620b5e5e74e846a601d4f27febdba424e8f5fb0d2d8750587",
+    "baseline_sha256": "273773fc52466b2f613765e9be03d528550d08729258da15e57d9218eadc0faf",
+    "change": "modified"
+  },
+  {
+    "path": "web/static/media-credits.html",
+    "sha256": "919c9cf65f6ce09807ea81be24411f332dcbe4df0cd050ccb17330c5621d5c3a",
+    "baseline_sha256": null,
+    "change": "added"
+  },
+  {
+    "path": "web/static/scenes.js",
+    "sha256": "a60db9c9877456cd76a56fe2f51f2f9b24a72f5bff23723778c028dfd4a84702",
+    "baseline_sha256": "a60db9c9877456cd76a56fe2f51f2f9b24a72f5bff23723778c028dfd4a84702",
+    "change": "unchanged"
+  },
+  {
+    "path": "web/static/style.css",
+    "sha256": "00ccc3586a757d7845e539515f32d8e531c566b460b75508e20448a1723461d1",
+    "baseline_sha256": "00ccc3586a757d7845e539515f32d8e531c566b460b75508e20448a1723461d1",
+    "change": "unchanged"
+  }
+]

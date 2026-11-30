@@ -20,6 +20,8 @@ Shapes:
 The body was added in Chapter 5; the signature and shapes above are unchanged.
 """
 
+from functions.f2_validate_trip_eligibility import permit_covers_period
+
 _DAY_END = 24 * 60
 
 
@@ -104,6 +106,8 @@ def _eligibility_problem(trip, eligibility):
         return "the eligibility answer is for a different driver than the trip"
     if not (isinstance(eligibility.get("permit"), str) and eligibility["permit"].strip()):
         return "the driver's permit is missing from the eligibility answer"
+    if not permit_covers_period(eligibility, trip.get("start"), trip.get("end")):
+        return "the permit validity period does not cover the whole requested stay"
     return None
 
 

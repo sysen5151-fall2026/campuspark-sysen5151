@@ -2,6 +2,12 @@
 
 SYSEN 5151, Team 25 — Chapter 3, Section 3.5
 
+Implementation status note, November 30, 2026: the Chapter 3 implementation descriptions below
+record the earlier build. The current local Chapter 13 copy has F.1-F.8, repeat-ID handling,
+SQLite persistence, staff controls, adapter-failure handling and future-booking cancellation.
+The README and ADR-0009 describe the current build. The needs, requirements, proposed targets
+and acceptance criteria below are unchanged. The 20 acceptance placeholders remain open.
+
 ## Source and review status
 
 This file is the build's source for later prompts. Keep the canonical file at `docs/SPEC.md`; do not create a second specification at the repository root.
