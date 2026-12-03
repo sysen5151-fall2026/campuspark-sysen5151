@@ -20,6 +20,12 @@ The lock records Windows/Python 3.12. Other platforms need their own verified en
 Installing Uvicorn standard extras instead of the full lock can add a platform-specific package,
 such as uvloop. No macOS or Linux clean-machine test is claimed.
 
+Update, December 2, 2026: the Chapter 13 source is now merged into main (pull request 8). The
+same lock installed without changes from a new clone on macOS 26.6.2 with Python 3.12.15, and
+search, booking, lookup, cancellation and a restart ran in a browser. That run used the
+development Mac, so it is a fresh-clone rehearsal and still not a clean-machine test. The record
+is `docs/ch13-fresh-clone-check-macos.md`. The clean-machine form remains for a teammate.
+
 ## State and reset
 
 The app reads CAMPUSPARK_DB. Its default is data/campuspark.db. A new filename starts an empty

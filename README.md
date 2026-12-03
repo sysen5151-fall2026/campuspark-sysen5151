@@ -48,9 +48,19 @@ creates the SQLite schema. Sample data are in `integrations/permit/client.py` an
 `integrations/map/client.py`. The exact package set was tested in a fresh Windows 11 x64 venv
 with Python 3.12.14. This was the same machine, not a never-used machine.
 
-On macOS or Linux, create the venv with `python3.12 -m venv .venv`, use `.venv/bin/python`, and
-set `export CAMPUSPARK_DB="$PWD/data/demo.db"`. Those platforms were not tested in this audit.
-The supplied lock records the tested Windows package set. See `docs/setup.md`.
+On macOS or Linux:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pip check
+CAMPUSPARK_DB="$PWD/data/demo.db" .venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+The lock was first recorded on Windows. On December 2, 2026 the same lock was installed from a
+new clone on macOS 26 with Python 3.12.15 and the full flow ran
+(`docs/ch13-fresh-clone-check-macos.md`). Linux is covered by the GitHub Tests job only. See
+`docs/setup.md`.
 
 ## Demo steps
 
