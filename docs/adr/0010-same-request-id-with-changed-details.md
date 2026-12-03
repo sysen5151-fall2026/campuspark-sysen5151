@@ -1,6 +1,7 @@
 # ADR-0010: A request ID repeats one booking attempt
 
-Date: December 2, 2026. Status: implemented. Decided by Team 25 after ADR-0008 left it open.
+Date: December 2, 2026. Status: implemented. The rule was proposed in the Chapter 13 report
+review and adopted by Hangting Zhu. Teammates confirm it by approving the pull request.
 
 ADR-0008 and deviation D3 left one case without a rule. The same driver sends a request ID
 again, but the lot or the booked period is different. Before this change the service returned
