@@ -105,7 +105,7 @@ remains; it did not fail the checks.
 | Path | Model role |
 |---|---|
 | api/ | Driver/staff HTTP routes and use-case order |
-| functions/ | F.1-F.8; F.5 second-level steps; C.5.3 Capacity Ledger |
+| functions/ | F.1-F.8; F.5 second-level steps; F.5.3 third-level steps (F.5.3.1 to F.5.3.3); C.5.3 Capacity Ledger |
 | data/ | C.5 reservation records and SQLite schema |
 | integrations/permit/ | X.C.3 identity and permit fixture |
 | integrations/map/ | X.C.4 map and route fixture |

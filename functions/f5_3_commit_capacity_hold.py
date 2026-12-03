@@ -8,6 +8,13 @@ ICOM on the second-level IDEF0 of F.5 Recheck and Record Reservation (Chapter 9)
               IO.22 Booking Refusal Reason                to F.5.4 Issue Booking Refusal
 Mechanism: C.5.3 Capacity Ledger, injected as `ledger`.
 
+Third-level IDEF0 of F.5.3 (Innoslate, added from this code after it was built). Each step in
+CapacityLedger._commit is one function on that diagram:
+    F.5.3.1 Match Repeated Request     IO.21 in, IO.23 New Booking Request out, or the saved IO.8
+    F.5.3.2 Check Capacity for Period  IO.23 in, IO.17 control, IO.24 Capacity Cleared Request or IO.22 out
+    F.5.3.3 Record Capacity Hold       IO.24 in, IO.8 and IO.18 out
+IO.23 and IO.24 stay inside the ledger's lock, so they have no schema in the contract.
+
 Shapes (contracts/api-v1.yaml, version 1.1):
     IO.21  {"request_id": str, "driver_id": str, "pool_id": str, "start": int, "end": int}
            Already screened by F.5.1 and rechecked for eligibility and closures by F.5.2.
@@ -73,10 +80,14 @@ class CapacityLedger:
         """
         request_id = request.get("request_id")
         with self._lock:
+            # F.5.3.1 Match Repeated Request: a repeated request ID returns the saved
+            # reservation and adds no second hold (RS.1.4.3, RS.2.5).
             saved = self._by_request_id.get(request_id)
             if saved is not None:
-                # Repeated request ID: the saved reservation, no second hold (RS.1.4.3).
                 return saved, None, list(self._records)
+
+            # F.5.3.2 Check Capacity for Period: every minute of [start, end) needs a free
+            # place under the approved capacity in IO.17, or the request is refused (IO.22).
             if capacity is None:
                 return None, "missing_data", list(self._records)
 
@@ -90,7 +101,9 @@ class CapacityLedger:
                 if held.get(minute, 0) >= capacity:
                     return None, "pool_full", list(self._records)
 
-            # RS.2.1: only reservation ID, request ID, identity reference, pool, period, status.
+            # F.5.3.3 Record Capacity Hold: save the reservation and its hold under the same
+            # lock as the check. RS.2.1: only reservation ID, request ID, identity reference,
+            # pool, period, status.
             record = {
                 "reservation_id": "res-" + uuid.uuid4().hex,
                 "request_id": request_id,

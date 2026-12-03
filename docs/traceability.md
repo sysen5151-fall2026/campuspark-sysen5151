@@ -47,6 +47,22 @@ after a restart. See ADR-0006 and RK.1 in `docs/risks.md`.
 
 All of these tests run in `.github/workflows/tests.yml`.
 
+## Third level of F.5.3 Commit Capacity Hold
+
+F.5.3 is decomposed once more in the Innoslate model, into three functions that C.5.3 Capacity
+Ledger performs. This level was added to the model from the code after the ledger was built and
+reviewed, so the diagram matches the three steps of `_commit` step for step. The comments in both
+ledgers name the function each step carries out.
+
+| Function ID | Function name | Code | Requirements | Tests |
+| --- | --- | --- | --- | --- |
+| F.5.3.1 | Match Repeated Request | request ID lookup at the start of `_commit` in `functions/f5_3_commit_capacity_hold.py` and `data/reservation_db.py` | RS.1.4.3, RS.2.5 | `tests/test_c5_3_capacity_ledger.py`, `tests/test_data_access.py::test_repeated_request_id_adds_no_second_row` |
+| F.5.3.2 | Check Capacity for Period | capacity check in `_commit` | RS.1.4.3 | `tests/test_c5_3_capacity_ledger.py::test_RS_2_5_holds_for_any_minute_never_exceed_capacity` |
+| F.5.3.3 | Record Capacity Hold | save and hold in `_commit`, under the same lock or write transaction as the check | RS.1.4.3 | `tests/test_c5_3_capacity_ledger.py::test_RS_1_4_3_last_free_place_goes_to_exactly_one_of_100_concurrent_requests` |
+
+The two flows between these functions, IO.23 New Booking Request and IO.24 Capacity Cleared
+Request, never leave the ledger, so `contracts/api-v1.yaml` has no schema for them.
+
 ## Future-booking cancellation added in Chapter 13
 
 N.4 traces to SR.6, then to F.8 Cancel Future Booking. C.5 performs F.8 through
