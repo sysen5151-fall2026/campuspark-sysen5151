@@ -32,6 +32,21 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest tests/test_spec_acceptance.py -v
 ```
 
+On macOS use these instead. They were rehearsed on December 2, 2026
+(`docs/ch13-fresh-clone-check-macos.md`):
+
+```bash
+git rev-parse HEAD
+python3.12 --version
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m pytest tests --ignore=tests/test_spec_acceptance.py -v
+.venv/bin/python tools/check_ch13_integration.py --out evidence/clean-machine
+.venv/bin/python -m pytest tests/test_spec_acceptance.py -v
+CAMPUSPARK_DB="$PWD/data/clean-machine-demo.db" .venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
 | Check | Actual result and evidence file |
 |---|---|
 | Revision matches the submitted release | |

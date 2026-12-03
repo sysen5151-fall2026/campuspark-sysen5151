@@ -119,6 +119,48 @@ def test_cross_driver_request_id_replay_does_not_disclose_or_change_booking(clie
     assert saved == first
 
 
+def test_same_driver_unchanged_retry_returns_the_first_booking_and_adds_no_hold(client):
+    found = client.post("/api/options", json=trip()).json()
+    body = trip(lot_id="forest-home", request_id="same", search_id=found["search_id"])
+    first = client.post("/api/reserve", json=body).json()
+    again = client.post("/api/reserve", json=body).json()
+    assert again == first and first["confirmation"]
+    assert len(service.records()) == 1
+    after = client.post("/api/options", json=trip()).json()
+    assert {o["lot_id"]: o["remaining"] for o in after["options"]}["forest-home"] == 14
+
+
+@pytest.mark.parametrize("changes", [{"lot_id": "A-lot"}, {"arrival": "10:00"}, {"hours": 3},
+                                     {"lot_id": "A-lot", "arrival": "13:00", "hours": 1}])
+def test_same_driver_request_id_with_changed_lot_or_period_is_refused(client, changes):
+    """ADR-0010: a request ID repeats one attempt. It cannot move the booking or stand for a new one."""
+    first = client.post("/api/reserve", json=trip(lot_id="forest-home", request_id="one-attempt")).json()
+    changed = dict(trip(lot_id="forest-home", request_id="one-attempt"), **changes)
+    again = client.post("/api/reserve", json=changed).json()
+    assert again.get("reason") == "changed_request" and "confirmation" not in again
+    assert first["confirmation"] not in str(again) and "Forest Home" not in str(again)
+    saved = service.records()
+    assert len(saved) == 1 and saved[0]["status"] == "confirmed"
+    assert (saved[0]["pool_id"], saved[0]["start"], saved[0]["end"]) == ("forest-home", 540, 660)
+    kept = client.get("/api/reservations/" + first["confirmation"], params={"driver_id": "student01"}).json()
+    assert kept == first
+    after = client.post("/api/options", json=trip()).json()
+    left = {o["lot_id"]: o["remaining"] for o in after["options"]}
+    assert left["forest-home"] == 14 and left["A-lot"] == 40
+
+
+def test_changed_details_do_not_revive_a_cancelled_request_id(client, monkeypatch):
+    monkeypatch.setattr(service, "current_minutes", lambda: 0)
+    first = client.post("/api/reserve", json=trip(lot_id="forest-home", request_id="gone")).json()
+    done = client.post("/api/reservations/" + first["confirmation"] + "/cancel",
+                       json={"driver_id": "student01"}).json()
+    assert done["status"] == "cancelled"
+    for body in (trip(lot_id="forest-home", request_id="gone"), trip(lot_id="A-lot", request_id="gone")):
+        again = client.post("/api/reserve", json=body).json()
+        assert again.get("reason") == "cancelled" and "confirmation" not in again
+    assert [r["status"] for r in service.records()] == ["cancelled"]
+
+
 def test_owner_retry_keeps_original_reservation_after_capacity_change(client):
     first = client.post("/api/reserve", json=trip(lot_id="forest-home", request_id="retry")).json()
     client.post("/api/admin/controls", json={"account": "admin01", "pool_id": "forest-home", "capacity": 0})

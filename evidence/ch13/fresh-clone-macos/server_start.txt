@@ -1,0 +1,5 @@
+$ cd ~/campuspark-fresh-check && CAMPUSPARK_DB="$PWD/data/fresh-check-demo.db" .venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8010
+INFO:     Started server process [59621]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)

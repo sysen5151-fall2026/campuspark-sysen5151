@@ -1,0 +1,87 @@
+{
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "contract_version": "1.3.0",
+  "normal_threads": 30,
+  "http_requests": 328,
+  "format_checked_function_calls": 330,
+  "distinct_operations": 9,
+  "bursts": [
+    {
+      "label": "last_place_100",
+      "requests": 100,
+      "max_workers": 20,
+      "seconds": 0.0914455000020098,
+      "confirmations": 1,
+      "refusals": 99,
+      "distinct_confirmations": 1,
+      "saved_rows_after_reopen": 1,
+      "passed": true
+    },
+    {
+      "label": "same_request_100",
+      "requests": 100,
+      "max_workers": 20,
+      "seconds": 0.08491312499972992,
+      "confirmations": 100,
+      "refusals": 0,
+      "distinct_confirmations": 1,
+      "saved_rows_after_reopen": 1,
+      "passed": true
+    }
+  ],
+  "fault_cases": [
+    {
+      "case": "permit_missing_or_expired",
+      "input": null,
+      "result": {
+        "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+      },
+      "passed": true
+    },
+    {
+      "case": "permit_missing_or_expired",
+      "input": {},
+      "result": {
+        "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+      },
+      "passed": true
+    },
+    {
+      "case": "permit_missing_or_expired",
+      "input": {
+        "driver_id": "student01",
+        "status": "eligible",
+        "permit": "student"
+      },
+      "result": {
+        "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+      },
+      "passed": true
+    },
+    {
+      "case": "permit_missing_or_expired",
+      "input": {
+        "driver_id": "student01",
+        "status": "eligible",
+        "permit": "student",
+        "valid_from": 0,
+        "valid_until": 600
+      },
+      "result": {
+        "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+      },
+      "passed": true
+    },
+    {
+      "case": "TimeoutError",
+      "passed": true
+    },
+    {
+      "case": "ConnectionError",
+      "passed": true
+    }
+  ],
+  "all_assertions_passed": true,
+  "limits": "Local ASGI transport; local fixture adapters; no real network latency, browser render, live identity or AI. Same machine, fresh venv and temporary databases."
+}

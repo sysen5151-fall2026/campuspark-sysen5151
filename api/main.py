@@ -230,6 +230,10 @@ def reserve(req: ReserveRequest):
         return {"error": trip_error(booked["missing"])}
     if booked.get("error_kind") == "request":
         return {"error": "This request ID cannot be used for this booking. Start a new booking request."}
+    if booked.get("error_kind") == "changed":
+        return {"error": "This request ID already holds a booking for another lot or time. That booking is "
+                         "unchanged. Start a new booking request to book something else.",
+                "reason": "changed_request"}
     if booked.get("error_kind") == "cancelled":
         return {"error": "This booking request was cancelled. Start a new booking request to hold a place.",
                 "reason": "cancelled"}
