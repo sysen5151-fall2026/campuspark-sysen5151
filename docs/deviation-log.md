@@ -46,7 +46,8 @@ deviation sat where two requirements meet (D1, D2), where a requirement keys on 
 ## Current status addendum - 2026-11-30
 
 The historical table above is retained. ADR-0008 now protects the product HTTP boundary from
-cross-driver request-ID disclosure. D3's same-driver changed-detail policy still needs review.
+cross-driver request-ID disclosure. D3's same-driver changed-detail policy was decided on
+2026-12-02: the service refuses a repeated request ID whose lot or period differs (ADR-0010).
 D6's prediction did not occur: the current SQLite ledger still uses sequential RES-00001-style
 identifiers. The format remains an accepted design choice, not a claim of random identifiers.
 ADR-0007 records the newly corrected permit-window contract gap and adapter error handling.

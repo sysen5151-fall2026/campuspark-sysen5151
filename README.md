@@ -22,7 +22,8 @@ revision and publication state. No main merge is claimed.
 - Permit answers must match the driver and cover the whole stay. The fixture explicitly covers
   minute 0 to minute 1440 on one undated day. These sample values are not real permit rights.
 - Permit failure refuses a booking. Route failure cannot cancel a saved booking.
-- A request ID adds at most one booking. Another driver cannot use it to see that booking.
+- A request ID adds at most one booking. Another driver cannot use it to see that booking. The same
+  driver cannot reuse it for another lot or time; that needs a new booking request (ADR-0010).
 - The product has no AI adapter. AI integration and semantic containment checks are deferred.
 
 Capacity comes from the app's booking records. The app has no parking sensors. A confirmation

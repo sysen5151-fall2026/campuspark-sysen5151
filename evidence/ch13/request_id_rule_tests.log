@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/huntingdrew/campuspark-sysen5151/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/huntingdrew/campuspark-integration
+plugins: anyio-4.12.1
+collecting ... collected 31 items / 23 deselected / 8 selected
+tests/test_integration_boundaries.py::test_cross_driver_request_id_replay_does_not_disclose_or_change_booking PASSED [ 12%]
+tests/test_integration_boundaries.py::test_same_driver_unchanged_retry_returns_the_first_booking_and_adds_no_hold PASSED [ 25%]
+tests/test_integration_boundaries.py::test_same_driver_request_id_with_changed_lot_or_period_is_refused[changes0] PASSED [ 37%]
+tests/test_integration_boundaries.py::test_same_driver_request_id_with_changed_lot_or_period_is_refused[changes1] PASSED [ 50%]
+tests/test_integration_boundaries.py::test_same_driver_request_id_with_changed_lot_or_period_is_refused[changes2] PASSED [ 62%]
+tests/test_integration_boundaries.py::test_same_driver_request_id_with_changed_lot_or_period_is_refused[changes3] PASSED [ 75%]
+tests/test_integration_boundaries.py::test_changed_details_do_not_revive_a_cancelled_request_id PASSED [ 87%]
+tests/test_integration_boundaries.py::test_owner_retry_keeps_original_reservation_after_capacity_change PASSED [100%]
+======================= 8 passed, 23 deselected in 0.19s =======================

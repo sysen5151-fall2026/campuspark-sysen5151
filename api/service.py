@@ -129,6 +129,11 @@ def search(parking_request):
             "addresses": addresses}
 
 
+def _details(request):
+    """What a repeated request ID must match: the pool and the booked period."""
+    return request["pool_id"], request["start"], request["end"]
+
+
 def book(parking_request, pool_id, request_id=None, search_id=None):
     """UC.1.7 to UC.1.9. Returns {"confirmation": IO.9} or {"refusal": IO.13} or an error."""
     rules = approved_rules()
@@ -147,6 +152,10 @@ def book(parking_request, pool_id, request_id=None, search_id=None):
             return {"error_kind": "request"}
         if saved is not None and saved["status"] == "cancelled":
             return {"error_kind": "cancelled"}
+        # A request ID repeats one booking attempt. The same driver sending it again with another
+        # pool or period is refused, so the first booking is never shown as the changed one (ADR-0010).
+        if saved is not None and _details(saved) != _details(reservation_request):
+            return {"error_kind": "changed"}
         record, refusal, _ = recheck_and_record_reservation(
             reservation_request, eligibility=eligibility, approved_rules=rules,
             reservation_store=_ready()["store"])
@@ -154,6 +163,8 @@ def book(parking_request, pool_id, request_id=None, search_id=None):
         # Check after the atomic commit too, so a shared-database replay cannot bypass this guard.
         if record is not None and record["driver_id"] != trip["driver_id"]:
             return {"error_kind": "request"}
+        if record is not None and _details(record) != _details(reservation_request):
+            return {"error_kind": "changed"}
     if refusal is not None:
         return {"refusal": refusal}
     guidance = _ready()["guidance"].get(search_id) or {}

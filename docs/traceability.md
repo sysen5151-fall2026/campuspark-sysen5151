@@ -81,3 +81,8 @@ stakeholder review and the original acceptance placeholder are not marked comple
 The shared saved-record flow IO.18 includes cancelled state. F.4 and F.7 ignore cancelled rows
 when they count holds. F.6 shows the saved cancelled state on retrieval. F.5 refuses to revive
 a cancelled request ID. ADR-0009 states the same-day operating rule and its limits.
+
+A request ID repeats one booking attempt. The same driver sending it again with another lot or
+period is refused with `changed_request`, and the first booking stays as it was. ADR-0010 gives
+the rule for all four repeat cases, and `tests/test_integration_boundaries.py` checks them at
+the HTTP boundary (SR.4, RS.1.4.3, RS.2.5; F.5).
