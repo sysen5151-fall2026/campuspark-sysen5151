@@ -25,8 +25,12 @@ One machine runs the whole pilot.
  Campus Map & Navigation Service (X.C.4)   reached through integrations/map, fixture data today
 ```
 
-Nothing leaves the machine. Both external systems are fixtures until Campus IT and the map owner
-approve access (SPEC, data contract). There is no language model process; see ADR-0005.
+The backend permit and route clients use local fixtures until Campus IT and the map owner
+approve access (SPEC, data contract). The browser still requests MapLibre and QRCodeJS from CDNs,
+map tiles from OpenFreeMap, and images from Wikimedia or USGS. The directions link opens Apple
+Maps. These browser requests can expose the client's IP address and page context to those hosts.
+There is no language model process; see ADR-0005. The pilot needs network access for those
+display assets, even though its booking decision and SQLite write run locally.
 
 ## Subsystems and where they run
 

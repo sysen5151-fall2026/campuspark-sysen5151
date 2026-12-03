@@ -13,7 +13,7 @@ export async function api(url, body) {
   return r.json();
 }
 
-// The driver ID stays in this tab's session and never goes into a URL.
+// The driver ID stays in tab session storage. Booking lookup also sends it as a query field.
 export const session = {
   get driver() { try { return sessionStorage.getItem("cp.driver") || ""; } catch { return ""; } },
   set driver(v) { try { sessionStorage.setItem("cp.driver", v); } catch {} },
@@ -72,7 +72,24 @@ export function lotPhotoUrl(poolId, w) {
 
 export function lotPhotoCredit(poolId) {
   const p = LOT_PHOTOS[poolId];
-  return p ? `Similar lot: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.place)}</a> · ${esc(p.by)}, ${esc(p.license)}` : "";
+  return p ? `Similar lot: ${photoAttribution(p)}` : "";
+}
+
+// Keep the public source, author, license, and display changes accessible together.
+export function photoAttribution(p) {
+  const licenses = {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+  };
+  const license = licenses[p.license];
+  return `<a href="${p.page}" target="_blank" rel="noopener">${esc(p.place)}</a> · ${esc(p.by)}, ` +
+    (license ? `<a href="${license}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)) +
+    ` · <a href="/static/media-credits.html" target="_blank" rel="noopener">Display changes and credits</a>`;
 }
 
 // The lot's photo over a plain gradient. (A layer underneath would be downloaded even when hidden.)

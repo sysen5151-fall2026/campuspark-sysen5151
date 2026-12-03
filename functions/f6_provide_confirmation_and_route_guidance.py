@@ -30,8 +30,11 @@ def provide_confirmation_and_route_guidance(confirmed_record: dict, route_guidan
     routes = route_data.get("routes") if isinstance(route_data.get("routes"), dict) else {}
     address = addresses.get(pool_id) if _is_text(addresses.get(pool_id)) else "unavailable"
     route = routes.get(pool_id) if route_data.get("status") == "ok" else None
+    status = confirmed_record.get("status", "confirmed")
 
-    if _is_text(route):
+    if status == "cancelled":
+        guidance, warning = None, "This booking is cancelled. It does not hold a parking place."
+    elif _is_text(route):
         guidance, warning = route, None
     else:
         # The booking stands whatever happened to the route data (SR.16).
@@ -41,7 +44,7 @@ def provide_confirmation_and_route_guidance(confirmed_record: dict, route_guidan
                        "reservation_id")))
     return {"reservation_id": confirmed_record.get("reservation_id"), "lot": lot,
             "address": address, "start": confirmed_record.get("start"),
-            "end": confirmed_record.get("end"), "guidance": guidance, "warning": warning}
+            "end": confirmed_record.get("end"), "guidance": guidance, "warning": warning, "status": status}
 
 
 def _is_text(value):

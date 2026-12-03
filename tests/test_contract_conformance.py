@@ -18,6 +18,7 @@ from functions import (
     f5_3_commit_capacity_hold as f5_3,
     f6_provide_confirmation_and_route_guidance as f6,
     f7_report_reservations_and_affected_bookings as f7,
+    f8_cancel_future_booking as f8,
 )
 
 IMPLEMENTATIONS = {
@@ -30,6 +31,7 @@ IMPLEMENTATIONS = {
     "commit_capacity_hold": f5_3,
     "provide_confirmation_and_route_guidance": f6,
     "report_reservations_and_affected_bookings": f7,
+    "cancel_future_booking": f8,
 }
 
 
@@ -54,7 +56,7 @@ MODEL_INTERNAL_FLOWS = {
     "IO.15": ("F.3", {"F.4"}),
     "IO.16": ("F.3", {"F.6"}),
     "IO.17": ("F.1", {"F.2", "F.4", "F.5", "F.6", "F.7"}),
-    "IO.18": ("F.5", {"F.4", "F.7"}),
+    "IO.18": (["F.5", "F.8"], {"F.4", "F.6", "F.7"}),
     "IO.19": ("F.1", {"F.7"}),
 }
 

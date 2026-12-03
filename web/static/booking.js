@@ -5,6 +5,8 @@ const $ = id => document.getElementById(id);
 const id = decodeURIComponent(location.pathname.split("/").pop());
 const fresh = session.take("cp.justBooked") === id;
 const driver = session.driver || (recent.all().find(b => b.id === id) || {}).driver || "";
+let activeDriver = driver;
+let liveTimer;
 
 function today() {
   const d = new Date();
@@ -23,15 +25,17 @@ function ics(b) {
 }
 
 function render(b) {
+  clearInterval(liveTimer);
+  const cancelled = b.status === "cancelled";
   $("main").innerHTML = `
-    ${fresh ? `<div class="done-head">
+    ${fresh && !cancelled ? `<div class="done-head">
         <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg>
         <h1>You're all set.</h1>
         <p>Your place at ${esc(b.lot)} is held from ${esc(b.start)} to ${esc(b.end)}.</p>
       </div>` : `<p class="steps">My bookings</p><h1 style="margin-bottom:22px">Your booking.</h1>`}
-    <article class="pass" aria-label="Parking pass">
+    <article class="pass" aria-label="${cancelled ? "Cancelled parking booking" : "Parking pass"}">
       <i class="holo" aria-hidden="true"></i>
-      <div class="pass-top"><b>CampusPark</b><span>Held</span></div>
+      <div class="pass-top"><b>CampusPark</b><span>${cancelled ? "Cancelled" : "Held"}</span></div>
       <div class="pass-main">
         <div class="live" id="live" aria-live="polite"><span class="dot"></span><b id="live-text"></b><span class="meter"><i id="live-bar"></i></span></div>
         <small>Lot</small>
@@ -50,18 +54,36 @@ function render(b) {
     </article>
     <p class="guide">${b.guidance ? esc(b.guidance) : ""}</p>
     ${b.warning ? `<p class="warnbox">${esc(b.warning)}</p>` : ""}
-    <div class="actions">
+    ${!cancelled ? `<div class="actions">
       <a class="btn dark" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${encodeURIComponent(b.address)}">Get directions</a>
       <a class="btn ghost" id="cal" download="campuspark-${esc(b.confirmation)}.ics">Add to calendar</a>
     </div>
+    <p class="fine">You can cancel this booking before it starts.</p>
+    <button class="btn ghost full" id="cancel-booking" ${b.can_cancel ? "" : "disabled"}>${b.can_cancel ? "Cancel booking" : "Cancellation closed: booking has started"}</button>
+    <p class="warnbox" id="cancel-status" role="alert" hidden></p>` : ""}
     <p style="text-align:center;margin-top:18px"><a href="/">Done</a></p>
     <p class="fine">${esc(b.note)}</p>`;
-  $("cal").href = ics(b);
+  if ($("cal")) $("cal").href = ics(b);
+  if ($("cancel-booking")) $("cancel-booking").addEventListener("click", async () => {
+    if (!confirm("Cancel this booking and release its whole booked period?")) return;
+    const button = $("cancel-booking");
+    button.disabled = true;
+    try {
+      const result = await api(`/api/reservations/${encodeURIComponent(b.confirmation)}/cancel`, {driver_id: activeDriver});
+      if (result.accepted) { await load(activeDriver); return; }
+      $("cancel-status").hidden = false;
+      $("cancel-status").textContent = result.message || result.error || "Cancellation did not complete. Please check the booking again.";
+    } catch {
+      $("cancel-status").hidden = false;
+      $("cancel-status").textContent = "The connection failed. Check the booking again before retrying cancellation.";
+    }
+    button.disabled = false;
+  });
   if (window.QRCode) new QRCode($("qr"), {text: b.confirmation, width: 92, height: 92, colorDark: "#111", colorLight: "#fff"});
   live(b);
-  setInterval(() => live(b), 20000);
+  liveTimer = setInterval(() => live(b), 20000);
   tilt(document.querySelector(".pass"));
-  if (fresh) burst();
+  if (fresh && !cancelled) burst();
 }
 
 // where today's booking stands right now: before it, during it (with the share of the stay gone), or after
@@ -71,12 +93,17 @@ function live(b) {
   const span = mins => mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
   const box = $("live");
   let text, state, share = 0;
-  if (now < start) { state = "soon"; text = `Starts in ${span(Math.ceil((start - now) / 60000))}`; }
+  if (b.status === "cancelled") { state = "over"; text = "Cancelled · no parking place held"; }
+  else if (now < start) { state = "soon"; text = `Starts in ${span(Math.ceil((start - now) / 60000))}`; }
   else if (now < end) { state = "now"; text = `Held now · ${span(Math.ceil((end - now) / 60000))} left`; share = (now - start) / (end - start); }
   else { state = "over"; text = `Ended at ${b.end}`; share = 1; }
   box.dataset.state = state;
   $("live-text").textContent = text;
   $("live-bar").style.width = `${Math.round(share * 100)}%`;
+  if (now >= start && $("cancel-booking")) {
+    $("cancel-booking").disabled = true;
+    $("cancel-booking").textContent = "Cancellation closed: booking has started";
+  }
 }
 
 // the pass leans toward the pointer and its foil catches the light, like a card held in the hand
@@ -138,6 +165,7 @@ function burst() {
 }
 
 async function load(driverId) {
+  activeDriver = driverId;
   const res = await api(`/api/reservations/${encodeURIComponent(id)}?driver_id=${encodeURIComponent(driverId)}`);
   if (res.error) {
     $("main").innerHTML = `<h1>We couldn't open this booking.</h1>

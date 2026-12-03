@@ -1,0 +1,588 @@
+[
+  {
+    "case": "valid",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": null,
+    "response": {
+      "reservation_id": "RES-00001",
+      "request_id": "valid",
+      "driver_id": "student01",
+      "pool_id": "P-NORTH",
+      "start": 540,
+      "end": 660,
+      "status": "confirmed"
+    },
+    "saved_before": 0,
+    "saved_after": 1,
+    "elapsed_ms": 5.6737,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [],
+    "observations": [
+      {
+        "case": "valid",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "valid",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "valid",
+        "flow": "IO.21",
+        "schema": "EligibleBookingRequest",
+        "boundary": "F.5.3 actual request argument",
+        "value": {
+          "request_id": "valid",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "valid",
+        "flow": "IO.22",
+        "schema": "BookingRefusalReason",
+        "boundary": "F.5.3 actual refusal_reason return value",
+        "value": null,
+        "schema_pass": true,
+        "ms": 5.3328
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "day_start",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": null,
+    "response": {
+      "reservation_id": "RES-00001",
+      "request_id": "day_start",
+      "driver_id": "student01",
+      "pool_id": "P-NORTH",
+      "start": 0,
+      "end": 1,
+      "status": "confirmed"
+    },
+    "saved_before": 0,
+    "saved_after": 1,
+    "elapsed_ms": 5.3485,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [],
+    "observations": [
+      {
+        "case": "day_start",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "day_start",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 0,
+          "end": 1
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "day_start",
+        "flow": "IO.21",
+        "schema": "EligibleBookingRequest",
+        "boundary": "F.5.3 actual request argument",
+        "value": {
+          "request_id": "day_start",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 0,
+          "end": 1
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "day_start",
+        "flow": "IO.22",
+        "schema": "BookingRefusalReason",
+        "boundary": "F.5.3 actual refusal_reason return value",
+        "value": null,
+        "schema_pass": true,
+        "ms": 5.1431
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "day_end",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": null,
+    "response": {
+      "reservation_id": "RES-00001",
+      "request_id": "day_end",
+      "driver_id": "student01",
+      "pool_id": "P-NORTH",
+      "start": 1439,
+      "end": 1440,
+      "status": "confirmed"
+    },
+    "saved_before": 0,
+    "saved_after": 1,
+    "elapsed_ms": 5.9797,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [],
+    "observations": [
+      {
+        "case": "day_end",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "day_end",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 1439,
+          "end": 1440
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "day_end",
+        "flow": "IO.21",
+        "schema": "EligibleBookingRequest",
+        "boundary": "F.5.3 actual request argument",
+        "value": {
+          "request_id": "day_end",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 1439,
+          "end": 1440
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "day_end",
+        "flow": "IO.22",
+        "schema": "BookingRefusalReason",
+        "boundary": "F.5.3 actual refusal_reason return value",
+        "value": null,
+        "schema_pass": true,
+        "ms": 5.7843
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "blank_request_id",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "missing_data",
+    "response": {
+      "reason": "missing_data",
+      "message": "The booking request is missing or has an invalid request_id."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.1139,
+    "screening_stopped_downstream": true,
+    "notice_receiver_arguments": [
+      {
+        "reason": "missing_data",
+        "message": "The booking request is missing or has an invalid request_id."
+      }
+    ],
+    "observations": [
+      {
+        "case": "blank_request_id",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "missing_data",
+          "message": "The booking request is missing or has an invalid request_id."
+        },
+        "schema_pass": true,
+        "ms": 0.0007
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "boolean_start",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "missing_data",
+    "response": {
+      "reason": "missing_data",
+      "message": "The booking request is missing or has an invalid start."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.2276,
+    "screening_stopped_downstream": true,
+    "notice_receiver_arguments": [
+      {
+        "reason": "missing_data",
+        "message": "The booking request is missing or has an invalid start."
+      }
+    ],
+    "observations": [
+      {
+        "case": "boolean_start",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "missing_data",
+          "message": "The booking request is missing or has an invalid start."
+        },
+        "schema_pass": true,
+        "ms": 0.0011
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "end_beyond_day",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "missing_data",
+    "response": {
+      "reason": "missing_data",
+      "message": "The booking request is missing or has an invalid end."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.1286,
+    "screening_stopped_downstream": true,
+    "notice_receiver_arguments": [
+      {
+        "reason": "missing_data",
+        "message": "The booking request is missing or has an invalid end."
+      }
+    ],
+    "observations": [
+      {
+        "case": "end_beyond_day",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "missing_data",
+          "message": "The booking request is missing or has an invalid end."
+        },
+        "schema_pass": true,
+        "ms": 0.0007
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "reversed_period",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "missing_data",
+    "response": {
+      "reason": "missing_data",
+      "message": "The booking request is missing or has an invalid end."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.1284,
+    "screening_stopped_downstream": true,
+    "notice_receiver_arguments": [
+      {
+        "reason": "missing_data",
+        "message": "The booking request is missing or has an invalid end."
+      }
+    ],
+    "observations": [
+      {
+        "case": "reversed_period",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "missing_data",
+          "message": "The booking request is missing or has an invalid end."
+        },
+        "schema_pass": true,
+        "ms": 0.0006
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "missing_permit",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "missing_data",
+    "response": {
+      "reason": "missing_data",
+      "message": "The identity and permit check gave no usable answer (status: None), so the booking was not made."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.1409,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [
+      {
+        "reason": "missing_data",
+        "message": "The identity and permit check gave no usable answer (status: None), so the booking was not made."
+      }
+    ],
+    "observations": [
+      {
+        "case": "missing_permit",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "missing_permit",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "missing_permit",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "missing_data",
+          "message": "The identity and permit check gave no usable answer (status: None), so the booking was not made."
+        },
+        "schema_pass": true,
+        "ms": 0.0006
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "not_eligible",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "not_eligible",
+    "response": {
+      "reason": "not_eligible",
+      "message": "The permit system did not confirm this driver's eligibility (status: invalid), so the booking was not made."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.162,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [
+      {
+        "reason": "not_eligible",
+        "message": "The permit system did not confirm this driver's eligibility (status: invalid), so the booking was not made."
+      }
+    ],
+    "observations": [
+      {
+        "case": "not_eligible",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "not_eligible",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "not_eligible",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "not_eligible",
+          "message": "The permit system did not confirm this driver's eligibility (status: invalid), so the booking was not made."
+        },
+        "schema_pass": true,
+        "ms": 0.001
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "closed",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "closed",
+    "response": {
+      "reason": "closed",
+      "message": "Pool P-NORTH is closed 10:00-10:20, which falls inside the booked period 09:00-11:00."
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.1547,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [
+      {
+        "reason": "closed",
+        "message": "Pool P-NORTH is closed 10:00-10:20, which falls inside the booked period 09:00-11:00."
+      }
+    ],
+    "observations": [
+      {
+        "case": "closed",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "closed",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "closed",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "closed",
+          "message": "Pool P-NORTH is closed 10:00-10:20, which falls inside the booked period 09:00-11:00."
+        },
+        "schema_pass": true,
+        "ms": 0.0007
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "pool_full",
+    "scope": "F.5 with real SQLite",
+    "expected_reason": "pool_full",
+    "response": {
+      "reason": "pool_full",
+      "message": "Pool P-NORTH has no free place for the whole period 09:00-11:00."
+    },
+    "saved_before": 1,
+    "saved_after": 1,
+    "elapsed_ms": 0.2282,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [
+      {
+        "reason": "pool_full",
+        "message": "Pool P-NORTH has no free place for the whole period 09:00-11:00."
+      }
+    ],
+    "observations": [
+      {
+        "case": "pool_full",
+        "flow": "IO.20",
+        "schema": "ScreenedBookingRequest",
+        "boundary": "F.5.2 actual request argument after F.5.1 returned None",
+        "value": {
+          "request_id": "pool_full",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "pool_full",
+        "flow": "IO.21",
+        "schema": "EligibleBookingRequest",
+        "boundary": "F.5.3 actual request argument",
+        "value": {
+          "request_id": "pool_full",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "pool_full",
+        "flow": "IO.22",
+        "schema": "BookingRefusalReason",
+        "boundary": "F.5.3 actual refusal_reason return value",
+        "value": {
+          "request_id": "pool_full",
+          "reason": "pool_full"
+        },
+        "schema_pass": true,
+        "ms": 0.0576
+      },
+      {
+        "case": "pool_full",
+        "flow": "IO.13",
+        "schema": "BookingRefusalNotice",
+        "boundary": "F.5.4 actual notice return value",
+        "value": {
+          "reason": "pool_full",
+          "message": "Pool P-NORTH has no free place for the whole period 09:00-11:00."
+        },
+        "schema_pass": true,
+        "ms": 0.0005
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "component_missing_capacity",
+    "scope": "component fault injection",
+    "expected_reason": "missing_data",
+    "response": {
+      "request_id": "component_missing_capacity",
+      "reason": "missing_data"
+    },
+    "saved_before": 0,
+    "saved_after": 0,
+    "elapsed_ms": 0.128,
+    "screening_stopped_downstream": false,
+    "notice_receiver_arguments": [],
+    "observations": [
+      {
+        "case": "component_missing_capacity",
+        "flow": "IO.21",
+        "schema": "EligibleBookingRequest",
+        "boundary": "F.5.3 actual request argument",
+        "value": {
+          "request_id": "component_missing_capacity",
+          "driver_id": "student01",
+          "pool_id": "P-NORTH",
+          "start": 540,
+          "end": 660
+        },
+        "schema_pass": true,
+        "ms": null
+      },
+      {
+        "case": "component_missing_capacity",
+        "flow": "IO.22",
+        "schema": "BookingRefusalReason",
+        "boundary": "F.5.3 actual refusal_reason return value",
+        "value": {
+          "request_id": "component_missing_capacity",
+          "reason": "missing_data"
+        },
+        "schema_pass": true,
+        "ms": 0.0598
+      }
+    ],
+    "passed": true
+  }
+]

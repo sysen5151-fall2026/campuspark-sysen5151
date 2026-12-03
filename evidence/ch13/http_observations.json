@@ -1,0 +1,6372 @@
+[
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 4.5711,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "f742d07317b04cc8874d7ada4d216f4a",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.802,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.2861,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.8305,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7745,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "e1f2d23041244fde8585dbd22a27eb55",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.3155,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.28,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2068,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7705,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "d5d259a31f634820819b9fe70744c01b",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.5757,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 1.9948,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.3937,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.1935,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "98b9b9056b3d472890a69f5a3bea7a30",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.4133,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.1994,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.8296,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.8673,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "bae37597bffe4fd3802d9747ffffc3ab",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.4025,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.3691,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.5183,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9759,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "dea5ed1f39ec463ebf47f51eeef8cdd9",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.0529,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.2282,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2577,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.2993,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "00efde5f5fd34e0da00cddfa097cffbd",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.3942,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.4765,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.5317,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9257,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "9814427fc8e842d5b696942c7a7db3e5",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.4168,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.6744,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.5962,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.6657,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "1ac0c3c7d3234268a85dec034902ef8d",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.742,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 1.9991,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.6197,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.178,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "461c0ec8c4a54adba534eab0294d3c49",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.4662,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.3418,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.675,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.7695,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "e904cece97e742a3a73c7d9a8b1c03f4",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.1002,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.4445,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.7785,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9538,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "3aca97d403944cb48383495cf0f634e4",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.6881,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.2927,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.8479,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9526,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "0a9746561c8a41c1824599fc629c173b",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.3489,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.1866,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.6611,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.6474,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "b2aa780312944c408b9708d9bca285bf",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.3724,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.1769,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.5925,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.2122,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "b745a29f3adf498cbc1dc625ac62c33c",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.1457,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.3158,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2173,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.6781,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "01cf642f90a34b92b73ef68c2fae0711",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.5812,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.0077,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.532,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9543,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "130ec3fa39944f9ca59328f0e1b03d8f",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 10.1067,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.5488,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.3778,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9243,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "7416eb4e9f1a4667a8117ecd74f23727",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.3511,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.1774,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2807,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7789,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "da199cf883d04cc394e27b620872b9b1",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.1313,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.0648,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.4309,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.9085,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "caaa67b004a247189ab62dd3b13f0121",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.2798,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.2935,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2525,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7142,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "02835213ce814c0592013874fbc769e2",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.1222,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.0719,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.6576,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7984,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "5956037e8c7947ed8a16a6e98df00efa",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 7.7486,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.2856,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2382,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.8212,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "3407786900da44599b6f889ae864c9bd",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.8896,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.0594,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.7413,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.0318,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "41b129fa08f845af97cdbfec39998c55",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.8185,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.1199,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2265,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7219,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "2557aeaf27ac4e3298cc9d34595e5c43",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.3279,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 1.9502,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.2303,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.7822,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "aabef752db364a1594d79a42631243f5",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.1363,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.126,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.0483,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.3653,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "82efc8d1d7a84d3d8e08507a57e85a0d",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 9.1928,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 1.84,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.4168,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.8676,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "457a4950d86c4ea59703f62ddb7aa073",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 7.9886,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.4104,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.1219,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.5715,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "ab86d1b0e94243aeb0c7a2872252c068",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.5392,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 1.908,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.44,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "options",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 3.0983,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "925bd8542eda43c097e3157a09eb6352",
+      "reason": null,
+      "options": [
+        {
+          "lot_id": "forest-home",
+          "name": "Forest Home Drive",
+          "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+          "walk_minutes": 11,
+          "remaining": 15,
+          "capacity": 15,
+          "facts": [
+            "Permit rule: forest-home accepts student; your permit is student",
+            "Capacity: 15 of 15 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 11 min",
+            "Approved rules version 1"
+          ]
+        },
+        {
+          "lot_id": "A-lot",
+          "name": "A Lot",
+          "address": "A Lot, Jessup Road, Ithaca, NY",
+          "walk_minutes": 14,
+          "remaining": 40,
+          "capacity": 40,
+          "facts": [
+            "Permit rule: A-lot accepts student, staff; your permit is student",
+            "Capacity: 40 of 40 places free for the whole of 09:00-11:00",
+            "No closure during 09:00-11:00",
+            "Trip: Duffield Hall, 09:00-11:00",
+            "Walking estimate: about 14 min",
+            "Approved rules version 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "reserve",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 8.6765,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "retrieve",
+    "method": "GET",
+    "path": "/api/reservations/RES-00001",
+    "ms": 2.0759,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "Forest Home Drive lot, Forest Home Drive, Ithaca, NY",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": "From Forest Home Drive, walk about 11 min to Duffield Hall.",
+      "warning": null,
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "admin",
+    "method": "POST",
+    "path": "/api/admin/controls",
+    "ms": 2.3365,
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "reason": null,
+      "version": 2,
+      "pool_id": "forest-home",
+      "confirmed_count": 1,
+      "affected": [
+        {
+          "reservation_id": "RES-00001",
+          "driver_id": "student01",
+          "start": "09:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  },
+  {
+    "label": "permit_missing_or_expired",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 2.332,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "permit_missing_or_expired",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 1.9502,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "permit_missing_or_expired",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 2.0608,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "permit_missing_or_expired",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 2.0296,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "permit_transport_failure",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 1.7446,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "map_transport_failure",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.2017,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "886ab19e5f2441f4a6954195e5ccd33f",
+      "reason": "no parking lots were found for this trip",
+      "options": []
+    }
+  },
+  {
+    "label": "permit_transport_failure",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 1.8315,
+    "status": 200,
+    "response": {
+      "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+    }
+  },
+  {
+    "label": "map_transport_failure",
+    "method": "POST",
+    "path": "/api/options",
+    "ms": 2.2862,
+    "status": 200,
+    "response": {
+      "permit": "student",
+      "start": "09:00",
+      "end": "11:00",
+      "capacity_basis": "Bookable places come from our booking records, not from sensors.",
+      "search_id": "ab2ad480b5ba40cba5be07204ede5123",
+      "reason": "no parking lots were found for this trip",
+      "options": []
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 24.9215,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 27.1324,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 26.9932,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 27.7006,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 30.3899,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 31.9788,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 33.4303,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 35.0516,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 34.9243,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.4689,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.7515,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.2467,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.7201,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.6419,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.0277,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.9813,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.9782,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 46.5636,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.3131,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.1978,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.3954,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.9884,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.8114,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.2168,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.3755,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.1442,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.7995,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.5937,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.2169,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.407,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.1244,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3587,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.9747,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.6114,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.8282,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.025,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.2081,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.4791,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.6597,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.7523,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.0751,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3648,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.3174,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.6193,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.5829,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.8829,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.7588,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.4216,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.2821,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.9885,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.9175,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.2478,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.495,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.2495,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.7012,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.4178,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.753,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.0485,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3597,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.7322,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.2428,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.7686,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.4301,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.518,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.9047,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.0229,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.5277,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.9876,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.5311,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.8668,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.5577,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.1276,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.2624,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.1638,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.2424,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.8718,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.4511,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.7995,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 44.0252,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.5244,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 50.6425,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 48.5638,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.3759,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 31.9408,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 32.8796,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 45.7627,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.2407,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 44.7557,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.4686,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 50.1526,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.8065,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 30.6125,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 29.3567,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 28.2164,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 25.7475,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.1771,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 34.3871,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 28.5487,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.2465,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "last_place_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 30.5329,
+    "status": 200,
+    "response": {
+      "error": "That lot just filled up for those hours. Pick another option.",
+      "reason": "pool_full"
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 32.5723,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 31.8604,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 34.0379,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.8132,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 35.8776,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.8104,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 32.368,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.0572,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.4297,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.0013,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.4506,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.613,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.4682,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.9694,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 46.3754,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.0736,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 45.8485,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 46.5151,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 50.6445,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 55.343,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 30.7776,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 32.1501,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 32.4624,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 36.1146,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.2343,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.5916,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.9305,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.5038,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.9847,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.4491,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.5658,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.4811,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.2618,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.3476,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.0487,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.2423,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.5069,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.1866,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3849,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.2465,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3596,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.8074,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.6482,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.1385,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.4578,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.7245,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.1585,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.69,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3859,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.0358,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.6694,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.3918,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.3537,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.5648,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.2778,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.6856,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.1944,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.3152,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.4072,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.9746,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.8283,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.8849,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.0928,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.7926,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.1238,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.841,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.6563,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.3029,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.0368,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.1765,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.2431,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.9512,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 42.1737,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.9715,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.9091,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 38.7579,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 44.0333,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.6434,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.4224,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 53.7407,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 50.3762,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 53.936,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 51.1801,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 50.1985,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 49.026,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.9851,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 47.0512,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 44.6633,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 44.3065,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.4195,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 41.334,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 43.5276,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.3883,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 40.9962,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 39.4548,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 35.6237,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 37.6127,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 35.0595,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 35.003,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  },
+  {
+    "label": "same_request_100",
+    "method": "POST",
+    "path": "/api/reserve",
+    "ms": 20.4453,
+    "status": 200,
+    "response": {
+      "confirmation": "RES-00001",
+      "lot": "Forest Home Drive",
+      "address": "unavailable",
+      "start": "09:00",
+      "end": "11:00",
+      "guidance": null,
+      "warning": "Route guidance is unavailable for Forest Home Drive. Your reservation RES-00001 is confirmed and kept; use the lot address to find it.",
+      "status": "confirmed",
+      "can_cancel": false,
+      "note": "Capacity is held in our records. We do not sense the physical space."
+    }
+  }
+]

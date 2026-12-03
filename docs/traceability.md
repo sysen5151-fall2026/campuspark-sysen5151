@@ -46,3 +46,38 @@ minute and saves the hold under the same write lock. The component test covers 1
 after a restart. See ADR-0006 and RK.1 in `docs/risks.md`.
 
 All of these tests run in `.github/workflows/tests.yml`.
+
+## Third level of F.5.3 Commit Capacity Hold
+
+F.5.3 is decomposed once more in the Innoslate model, into three functions that C.5.3 Capacity
+Ledger performs. This level was added to the model from the code after the ledger was built and
+reviewed, so the diagram matches the three steps of `_commit` step for step. The comments in both
+ledgers name the function each step carries out.
+
+| Function ID | Function name | Code | Requirements | Tests |
+| --- | --- | --- | --- | --- |
+| F.5.3.1 | Match Repeated Request | request ID lookup at the start of `_commit` in `functions/f5_3_commit_capacity_hold.py` and `data/reservation_db.py` | RS.1.4.3, RS.2.5 | `tests/test_c5_3_capacity_ledger.py`, `tests/test_data_access.py::test_repeated_request_id_adds_no_second_row` |
+| F.5.3.2 | Check Capacity for Period | capacity check in `_commit` | RS.1.4.3 | `tests/test_c5_3_capacity_ledger.py::test_RS_2_5_holds_for_any_minute_never_exceed_capacity` |
+| F.5.3.3 | Record Capacity Hold | save and hold in `_commit`, under the same lock or write transaction as the check | RS.1.4.3 | `tests/test_c5_3_capacity_ledger.py::test_RS_1_4_3_last_free_place_goes_to_exactly_one_of_100_concurrent_requests` |
+
+The two flows between these functions, IO.23 New Booking Request and IO.24 Capacity Cleared
+Request, never leave the ledger, so `contracts/api-v1.yaml` has no schema for them.
+
+## Future-booking cancellation added in Chapter 13
+
+N.4 traces to SR.6, then to F.8 Cancel Future Booking. C.5 performs F.8 through
+`functions/f8_cancel_future_booking.py` and `data/reservation_db.py`. UC.3 uses
+`POST /api/reservations/{id}/cancel` and the booking page. IO.25 carries the confirmation and
+driver references. IO.26 carries the result. The existing IO.23 and IO.24 belong to F.5.3's
+third-level model and are not reused.
+
+`tests/test_cancellation.py::test_SR_6_twenty_future_full_and_partial_overlap_releases` runs
+20 distinct future-start cases. `tools/check_ch13_cancellation.py` records their inputs,
+timestamps, capacity at three points, response data and source hashes. The same test file
+checks wrong drivers, a start-time boundary, repeated cancellation, database migration/reopen,
+and concurrent cancellation with new bookings. These are technical results. TC-SR-06's
+stakeholder review and the original acceptance placeholder are not marked complete by them.
+
+The shared saved-record flow IO.18 includes cancelled state. F.4 and F.7 ignore cancelled rows
+when they count holds. F.6 shows the saved cancelled state on retrieval. F.5 refuses to revive
+a cancelled request ID. ADR-0009 states the same-day operating rule and its limits.

@@ -9,7 +9,10 @@ in place, with each lot's "Why this lot was offered" facts from F.4, SR.3), `rev
 summarized; nothing is held until the driver confirms), `booking.html` (a success check, then a pass
 with confirmation number, QR code, directions and an add-to-calendar file, or a warning that keeps the
 booking when route guidance is unavailable, SR.16) and `bookings.html` (open a booking again, UC.1.10).
-The driver ID is kept in the tab's session storage and never put in a URL.
+The driver ID is kept in the tab's session storage. Booking lookup currently sends it in the
+`driver_id` query field of `GET /api/reservations/{id}`. A server or proxy may log that URL.
+These fixture IDs are not real authentication. A deployed service needs authenticated ownership
+checks and a reviewed logging policy before it carries real student data.
 
 **`admin.html` at `/admin`: the Parking Administrator (UC.2).** A light working page. Shows the approved controls now in
 force, and applies a capacity change or a closure. An accepted change shows the new rule version and

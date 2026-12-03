@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: CampusPark internal interface contract
-  version: 1.1.0
+  version: 1.3.0
   description: >
     Written from the internal-flow list of the first-level IDEF0 of F.0 Provide Campus Parking
     Reservations in the Innoslate model, not from the code. One operation per first-level function;
@@ -13,7 +13,11 @@ info:
     see docs/adr/0002-stores-are-injected-not-contract-fields.md.
     Version 1.1 adds the internal flows of the second-level IDEF0 of F.5 (x-c5-internal-flows) and
     one operation for F.5.3 Commit Capacity Hold, the component built from its specification in
-    Chapter 9. Nothing in version 1.0 changed.
+    Chapter 9. Version 1.2 adds explicit permit validity endpoints to IO.3 for requirement 1.1.3.
+    An eligible answer must cover the whole requested stay. Missing endpoints grant no rights.
+    Version 1.3 adds SR.6 future-booking cancellation as a separate F.8 operation. Saved records
+    include cancelled status; IO.8 still means a confirmed record. F.6 also reads saved status
+    for later retrieval. Cancellation uses the trusted server minute in this same-day pilot.
   x-model-source: Innoslate project 13360, first-level IDEF0 of F.0, export of 2026-10-20; second-level IDEF0 of F.5 from the Chapter 8 and 9 import
 
 x-internal-flows:
@@ -22,13 +26,17 @@ x-internal-flows:
   IO.16: {name: Route Guidance Data, from: F.3, to: [F.6], schema: RouteGuidanceData, role: input}
   IO.17: {name: Approved Parking Rules and Capacity, from: F.1, to: [F.2, F.4, F.5, F.6, F.7], schema: ApprovedParkingRules, role: control}
   IO.8: {name: Confirmed Reservation Record, from: F.5, to: [F.6], schema: ConfirmedReservationRecord, role: input}
-  IO.18: {name: Reservation Records, from: F.5, to: [F.4, F.7], schema: ReservationRecords, role: input}
+  IO.18: {name: Reservation Records, from: [F.5, F.8], to: [F.4, F.6, F.7], schema: ReservationRecords, role: input}
   IO.19: {name: Control Change Result, from: F.1, to: [F.7], schema: ControlChangeResult, role: input}
 
 x-c5-internal-flows:
   IO.20: {name: Screened Booking Request, from: F.5.1, to: [F.5.2], schema: ScreenedBookingRequest, role: input}
   IO.21: {name: Eligible Booking Request, from: F.5.2, to: [F.5.3], schema: EligibleBookingRequest, role: input}
   IO.22: {name: Booking Refusal Reason, from: [F.5.1, F.5.2, F.5.3], to: [F.5.4], schema: BookingRefusalReason, role: input}
+
+x-cancellation-flows:
+  IO.25: {name: Cancellation Request, from: Driver, to: [F.8], schema: CancellationRequest, role: input}
+  IO.26: {name: Cancellation Result, from: F.8, to: [Driver], schema: CancellationResult, role: output}
 
 paths:
   /internal/f1/apply-parking-controls:
@@ -257,7 +265,7 @@ paths:
               type: object
               required: [confirmed_record, route_guidance_data, approved_rules]
               properties:
-                confirmed_record: {$ref: '#/components/schemas/ConfirmedReservationRecord', x-role: input, x-io: IO.8}
+                confirmed_record: {$ref: '#/components/schemas/StoredReservationRecord', x-role: input, x-io: IO.8/IO.18}
                 route_guidance_data: {$ref: '#/components/schemas/RouteGuidanceData', x-role: input, x-io: IO.16}
                 approved_rules: {$ref: '#/components/schemas/ApprovedParkingRules', x-role: control, x-io: IO.17}
       responses:
@@ -296,8 +304,54 @@ paths:
                   acknowledgement: {$ref: '#/components/schemas/ControlUpdateAcknowledgement', x-io: IO.11}
                   reports: {$ref: '#/components/schemas/ReservationReports', x-io: IO.12}
 
+  /internal/f8/cancel-future-booking:
+    post:
+      operationId: cancelFutureBooking
+      summary: F.8 Cancel Future Booking (SR.6). Updates saved status and returns IO.26.
+      x-function: F.8
+      x-module: functions/f8_cancel_future_booking.py
+      x-mechanism: reservation_store
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cancellation_request, current_minutes]
+              properties:
+                cancellation_request: {$ref: '#/components/schemas/CancellationRequest', x-role: input, x-io: IO.25}
+                current_minutes: {type: integer, minimum: 0, maximum: 1439, x-role: control, x-io: trusted-server-clock}
+      responses:
+        '200':
+          description: Cancellation or a clear refusal. No other driver's record is returned.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CancellationResult'}
+
 components:
   schemas:
+    CancellationRequest:
+      x-io: IO.25
+      x-external: true
+      type: object
+      required: [reservation_id, driver_id]
+      additionalProperties: false
+      properties:
+        reservation_id: {type: string, minLength: 1}
+        driver_id: {type: string, minLength: 1}
+    CancellationResult:
+      x-io: IO.26
+      x-external: true
+      type: object
+      required: [accepted, reason, reservation_id, status, released, message]
+      additionalProperties: false
+      properties:
+        accepted: {type: boolean}
+        reason: {type: string, enum: [cancelled, already_cancelled, not_found, already_started, invalid_request]}
+        reservation_id: {type: string, nullable: true}
+        status: {type: string, nullable: true, enum: [confirmed, cancelled]}
+        released: {type: boolean}
+        message: {type: string, minLength: 1}
     Window:
       type: object
       required: [start, end]
@@ -383,7 +437,19 @@ components:
     ReservationRecords:
       x-io: IO.18
       type: array
-      items: {$ref: '#/components/schemas/ConfirmedReservationRecord'}
+      items: {$ref: '#/components/schemas/StoredReservationRecord'}
+    StoredReservationRecord:
+      type: object
+      required: [reservation_id, request_id, driver_id, pool_id, start, end, status]
+      additionalProperties: false
+      properties:
+        reservation_id: {type: string}
+        request_id: {type: string}
+        driver_id: {type: string}
+        pool_id: {type: string}
+        start: {type: integer, minimum: 0, maximum: 1439}
+        end: {type: integer, minimum: 1, maximum: 1440}
+        status: {type: string, enum: [confirmed, cancelled]}
     ParkingRulesAndCapacityChange:
       x-io: IO.10
       x-external: true
@@ -417,11 +483,13 @@ components:
       x-io: IO.3
       x-external: true
       type: object
-      required: [driver_id, status, permit]
+      required: [driver_id, status, permit, valid_from, valid_until]
       properties:
         driver_id: {type: string}
         status: {type: string, enum: [eligible, invalid, unknown, missing, failed]}
         permit: {type: string, nullable: true}
+        valid_from: {type: integer, minimum: 0, maximum: 1440, nullable: true, description: 'Inclusive permit start in minutes since midnight on the requested undated day; null cannot authorize parking.'}
+        valid_until: {type: integer, minimum: 0, maximum: 1440, nullable: true, description: 'Exclusive permit end in minutes since midnight; must be at least the requested end. Null cannot authorize parking.'}
     LocationRouteRequest:
       x-io: IO.4
       x-external: true
@@ -513,7 +581,7 @@ components:
       x-io: IO.9
       x-external: true
       type: object
-      required: [reservation_id, lot, address, start, end, guidance, warning]
+      required: [reservation_id, lot, address, start, end, guidance, warning, status]
       properties:
         reservation_id: {type: string}
         lot: {type: string}
@@ -522,6 +590,7 @@ components:
         end: {type: integer}
         guidance: {type: string, nullable: true}
         warning: {type: string, nullable: true}
+        status: {type: string, enum: [confirmed, cancelled]}
     ControlUpdateAcknowledgement:
       x-io: IO.11
       x-external: true

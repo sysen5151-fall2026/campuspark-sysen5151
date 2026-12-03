@@ -1,0 +1,13 @@
+﻿case,scope,expected_reason,saved_before,saved_after,elapsed_ms,screening_stopped_downstream,passed
+valid,F.5 with real SQLite,,0,1,5.6737,False,True
+day_start,F.5 with real SQLite,,0,1,5.3485,False,True
+day_end,F.5 with real SQLite,,0,1,5.9797,False,True
+blank_request_id,F.5 with real SQLite,missing_data,0,0,0.1139,True,True
+boolean_start,F.5 with real SQLite,missing_data,0,0,0.2276,True,True
+end_beyond_day,F.5 with real SQLite,missing_data,0,0,0.1286,True,True
+reversed_period,F.5 with real SQLite,missing_data,0,0,0.1284,True,True
+missing_permit,F.5 with real SQLite,missing_data,0,0,0.1409,False,True
+not_eligible,F.5 with real SQLite,not_eligible,0,0,0.162,False,True
+closed,F.5 with real SQLite,closed,0,0,0.1547,False,True
+pool_full,F.5 with real SQLite,pool_full,1,1,0.2282,False,True
+component_missing_capacity,component fault injection,missing_data,0,0,0.128,False,True

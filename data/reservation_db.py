@@ -18,6 +18,40 @@ class SqliteReservationStore:
         self._lock = threading.RLock()
         self._db = sqlite3.connect(str(path), check_same_thread=False)
         self._db.executescript(SCHEMA.read_text())
+        self._allow_cancelled_status()
+
+    def _allow_cancelled_status(self):
+        """Migrate the old CHECK constraint without losing any of the seven saved fields."""
+        with self._lock, self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            sql = self._db.execute("SELECT sql FROM sqlite_master WHERE name='reservations'").fetchone()[0]
+            if "'cancelled'" in sql:
+                return
+            columns = SCHEMA.read_text().split("CREATE TABLE IF NOT EXISTS reservations (", 1)[1].split(");", 1)[0]
+            self._db.execute("CREATE TABLE reservations_with_status (" + columns + ")")
+            self._db.execute('INSERT INTO reservations_with_status SELECT reservation_id, request_id, '
+                             'driver_id, pool_id, start, "end", status FROM reservations ORDER BY rowid')
+            self._db.execute("DROP TABLE reservations")
+            self._db.execute("ALTER TABLE reservations_with_status RENAME TO reservations")
+            self._db.execute('CREATE INDEX reservations_by_pool ON reservations (pool_id, start, "end")')
+
+    def cancel_future(self, reservation_id, driver_id, current_minutes):
+        """Match the driver, check the start, and release the whole hold in one transaction."""
+        with self._lock, self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            row = self._db.execute(_SELECT + " WHERE reservation_id = ? AND driver_id = ?",
+                                   (reservation_id, driver_id)).fetchone()
+            if row is None:
+                return None, "not_found"
+            record = dict(zip(FIELDS, row))
+            if record["status"] == "cancelled":
+                return record, "already_cancelled"
+            if record["start"] <= current_minutes:
+                return record, "already_started"
+            self._db.execute("UPDATE reservations SET status = 'cancelled' WHERE reservation_id = ?",
+                             (reservation_id,))
+            record["status"] = "cancelled"
+            return record, "cancelled"
 
     def all(self) -> list:
         """Every saved reservation, oldest first (IO.18)."""
@@ -41,13 +75,18 @@ class SqliteReservationStore:
         with self._lock, self._db:
             self._db.execute("BEGIN IMMEDIATE")
             records = self.all()
+            # F.5.3.1 Match Repeated Request
             saved = self.saved_for(request["request_id"])
             if saved is not None:
+                if saved["status"] == "cancelled":
+                    return None, "missing_data", records
                 return saved, None, records
+            # F.5.3.2 Check Capacity for Period
             if capacity is None:
                 return None, "missing_data", records
             if _peak_held(records, request["pool_id"], request["start"], request["end"]) >= capacity:
                 return None, "pool_full", records
+            # F.5.3.3 Record Capacity Hold, inside the same write transaction as the check
             saved = self._insert(request)
             return saved, None, records + [saved]
 

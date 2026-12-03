@@ -12,19 +12,21 @@ made inside functions/.
 """
 
 import os
+from datetime import datetime
 import threading
 import uuid
 from collections import OrderedDict
 
 from data.reservation_db import SqliteReservationStore
 from functions.f1_apply_parking_controls import RulesStore, apply_parking_controls
-from functions.f2_validate_trip_eligibility import validate_trip_eligibility
+from functions.f2_validate_trip_eligibility import validate_trip_eligibility, permit_covers_period
 from functions.f3_gather_lot_location_and_route_data import (
     gather_lot_location_and_route_data, request_location_and_route)
 from functions.f4_present_eligible_parking_options import present_eligible_parking_options
 from functions.f5_recheck_and_record_reservation import recheck_and_record_reservation
 from functions.f6_provide_confirmation_and_route_guidance import provide_confirmation_and_route_guidance
 from functions.f7_report_reservations_and_affected_bookings import report_reservations_and_affected_bookings
+from functions.f8_cancel_future_booking import cancel_future_booking
 from integrations.map import client as map_client
 from integrations.permit import client as permit_client
 
@@ -90,7 +92,18 @@ def _trip_and_eligibility(parking_request, rules):
     validation, trip = validate_trip_eligibility(parking_request, approved_rules=rules)
     if validation is None:
         return trip, None
-    return trip, permit_client.identity_and_permit_eligibility(validation)
+    try:
+        answer = permit_client.identity_and_permit_eligibility(validation)
+    except (TimeoutError, ConnectionError, OSError):
+        answer = None
+    # A successful transport or an 'eligible' label alone is not proof of permission.
+    if (not isinstance(answer, dict) or answer.get("status") not in {"eligible", "invalid", "unknown", "missing", "failed"}
+            or answer.get("driver_id") != trip["driver_id"]
+            or not isinstance(answer.get("permit"), str) or not answer["permit"].strip()
+            or not permit_covers_period(answer, trip["start"], trip["end"])):
+        answer = {"driver_id": trip["driver_id"], "status": "failed", "permit": None,
+                  "valid_from": None, "valid_until": None}
+    return trip, answer
 
 
 def search(parking_request):
@@ -102,7 +115,10 @@ def search(parking_request):
     if eligibility["status"] != "eligible":
         return {"error_kind": "identity"}
     location_request = request_location_and_route(trip, eligibility=eligibility)
-    answer = map_client.locations_and_routes(location_request)
+    try:
+        answer = map_client.locations_and_routes(location_request)
+    except (TimeoutError, ConnectionError, OSError):
+        answer = {"status": "failed", "lots": []}
     candidates, guidance = gather_lot_location_and_route_data(trip, answer, eligibility=eligibility)
     options = present_eligible_parking_options(candidates, records(), eligibility=eligibility,
                                                approved_rules=rules)
@@ -126,9 +142,18 @@ def book(parking_request, pool_id, request_id=None, search_id=None):
     # Use the current local rules at commit. The SQLite transaction guards shared capacity.
     with _lock:
         rules = approved_rules()
+        saved = _ready()["store"].saved_for(reservation_request["request_id"])
+        if saved is not None and saved["driver_id"] != trip["driver_id"]:
+            return {"error_kind": "request"}
+        if saved is not None and saved["status"] == "cancelled":
+            return {"error_kind": "cancelled"}
         record, refusal, _ = recheck_and_record_reservation(
             reservation_request, eligibility=eligibility, approved_rules=rules,
             reservation_store=_ready()["store"])
+        # A request ID is an idempotency key, not permission to see another driver's record.
+        # Check after the atomic commit too, so a shared-database replay cannot bypass this guard.
+        if record is not None and record["driver_id"] != trip["driver_id"]:
+            return {"error_kind": "request"}
     if refusal is not None:
         return {"refusal": refusal}
     guidance = _ready()["guidance"].get(search_id) or {}
@@ -153,3 +178,16 @@ def change_controls(change):
     acknowledgement, report = report_reservations_and_affected_bookings(records(), result,
                                                                         approved_rules=rules)
     return acknowledgement, report
+
+
+def current_minutes():
+    """Trusted server-local clock for the same-day pilot; tests inject a fixed minute."""
+    now = datetime.now()
+    return now.hour * 60 + now.minute
+
+
+def cancel(reservation_id, driver_id):
+    """SR.6: cancellation is a state change, not deletion or a new booking."""
+    with _lock:
+        return cancel_future_booking({"reservation_id": reservation_id, "driver_id": driver_id},
+            current_minutes=current_minutes(), reservation_store=_ready()["store"])

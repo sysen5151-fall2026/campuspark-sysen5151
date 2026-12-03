@@ -1,0 +1,243 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\clean_venv\Scripts\python.exe
+rootdir: C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20
+plugins: anyio-4.16.0
+collecting ... collected 25 items / 15 deselected / 10 selected
+
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period0] FAILED [ 10%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period1] FAILED [ 20%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period2] FAILED [ 30%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period3] FAILED [ 40%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period4] FAILED [ 50%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period5] FAILED [ 60%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period6] FAILED [ 70%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period7] FAILED [ 80%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period8] FAILED [ 90%]
+work/ch13/repo/tests/test_integration_boundaries.py::test_permit_exact_period_endpoints_allow_booking PASSED [100%]
+
+================================== FAILURES ===================================
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period0] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C180E0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C19E20>
+period = {}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period1] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C1B710>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C1A2A0>
+period = {'valid_from': 0}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period2] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C1B680>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C1A5A0>
+period = {'valid_until': 1440}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period3] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C19940>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C543B0>
+period = {'valid_from': 0, 'valid_until': None}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period4] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C1B0B0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C1B290>
+period = {'valid_from': 0, 'valid_until': 659}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period5] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C56CF0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C39BE0>
+period = {'valid_from': 541, 'valid_until': 1440}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period6] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C55970>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C386E0>
+period = {'valid_from': False, 'valid_until': 1440}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period7] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C3AFC0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C3B7A0>
+period = {'valid_from': 0, 'valid_until': '1440'}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+_________ test_permit_must_cover_whole_period_at_api_and_f5[period8] __________
+
+client = <starlette.testclient.TestClient object at 0x0000023058C3A2D0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023058C393D0>
+period = {'valid_from': 0, 'valid_until': 1440.0}
+
+    @pytest.mark.parametrize("period", [{}, {"valid_from": 0}, {"valid_until": 1440},
+        {"valid_from": 0, "valid_until": None}, {"valid_from": 0, "valid_until": 659},
+        {"valid_from": 541, "valid_until": 1440}, {"valid_from": False, "valid_until": 1440},
+        {"valid_from": 0, "valid_until": "1440"}, {"valid_from": 0, "valid_until": 1440.0}])
+    def test_permit_must_cover_whole_period_at_api_and_f5(client, monkeypatch, period):
+        answer = {"driver_id": "student01", "status": "eligible", "permit": "student", **period}
+        monkeypatch.setattr(permits, "identity_and_permit_eligibility", lambda _: answer)
+        for path, body in [("/api/options", trip()),
+                           ("/api/reserve", trip(lot_id="forest-home"))]:
+            response = client.post(path, json=body)
+>           assert response.status_code == 200 and "error" in response.json()
+E           AssertionError: assert (200 == 200 and 'error' in {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...})
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +  and   {'capacity_basis': 'Bookable places come from our booking records, not from sensors.', 'end': '11:00', 'options': [{'address': 'Forest Home Drive lot, Forest Home Drive, Ithaca, NY', 'capacity': 15, 'facts': ['Permit rule: forest-home accepts student; your permit is student', 'Capacity: 15 of 15 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 11 min', 'Approved rules version 1'], 'lot_id': 'forest-home', ...}, {'address': 'A Lot, Jessup Road, Ithaca, NY', 'capacity': 40, 'facts': ['Permit rule: A-lot accepts student, staff; your permit is student', 'Capacity: 40 of 40 places free for the whole of 09:00-11:00', 'No closure during 09:00-11:00', 'Trip: Duffield Hall, 09:00-11:00', 'Walking estimate: about 14 min', 'Approved rules version 1'], 'lot_id': 'A-lot', ...}], 'permit': 'student', ...} = json()
+E            +    where json = <Response [200 OK]>.json
+
+work\ch13\repo\tests\test_integration_boundaries.py:140: AssertionError
+============================== warnings summary ===============================
+work\ch13\repo_audit\clean_venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\clean_venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\permit_period_before.xml -
+=========================== short test summary info ===========================
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period0]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period1]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period2]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period3]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period4]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period5]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period6]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period7]
+FAILED work/ch13/repo/tests/test_integration_boundaries.py::test_permit_must_cover_whole_period_at_api_and_f5[period8]
+============ 9 failed, 1 passed, 15 deselected, 1 warning in 0.69s ============

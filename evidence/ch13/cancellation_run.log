@@ -1,0 +1,21 @@
+C:\Users\10057\Documents\Codex\2026-10-04\milestone-x20\work\ch13\repo_audit\lock_venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{
+  "cases": 20,
+  "passed": 20,
+  "recorded_at_utc": "2026-11-30T21:44:50.816183+00:00",
+  "contract_version": "1.3.0",
+  "source_hashes": {
+    "functions/f8_cancel_future_booking.py": "e1ae2731356929835bd95829df03640fd01ade82a55c39b4c465031d9899139e",
+    "data/reservation_db.py": "8259b8ccf3d39bfaafc4bd436f99bcc096621662ac7a1120a43089cc87092b69",
+    "api/service.py": "885d80f478a49d50bcd6f7d52d7374f3feabcb4cb65ef6ebbf5427c6143a3d23",
+    "api/main.py": "6ee87bfb4fa56440364878d963efd2b23a1641fd11314e2fb26be39dd96109db",
+    "contracts/api-v1.yaml": "0de515cfdc464faea0be694eb016bb1c7c4139775cc0e7eaf07ba7aa1cdc6036"
+  },
+  "full_overlap_cases": 4,
+  "partial_overlap_cases": 16,
+  "http_requests": 260,
+  "f8_calls_with_io25_io26_schema_checks": 40,
+  "all_assertions_passed": true,
+  "limits": "Local ASGI, real temporary SQLite and fixture permits/maps; injected same-day server minute 480. Technical evidence for SR.6, not human acceptance or multi-day deployment."
+}

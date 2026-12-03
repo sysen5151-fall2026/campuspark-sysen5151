@@ -1,7 +1,8 @@
 # Images
 
-Generated for CampusPark from one prompt (in the Chapter 8 wiring notes and the project chat). Expected
-files; every one has a gradient fallback, so a missing file never breaks a page.
+CampusPark uses a team-supplied autumn photograph and three generated explanatory tiles.
+The project log names Hangting Zhu as the supplier of the autumn photo. Its original ownership
+and permission record still needs confirmation. Every image has a gradient fallback.
 
 | File | Size | Used on |
 | --- | --- | --- |
@@ -16,9 +17,16 @@ the JPEG before use. `sips` needs even dimensions for AVIF (an odd height decode
 so the autumn hero was cropped by one row to 940. The server lets browsers keep these
 files for a week, so a replaced image needs a new file name.
 
-The images above are AI-generated concept images (`generation-prompts.json` records the prompts; its four
-`lot-*` entries are kept for the record, but those files were removed on 2026-10-28). Files here are
-compressed web copies: hero 2560 px wide, tiles 1200 px.
+The permit, count, and held tiles are generated concept images. `generation-prompts.json`
+records the prompts. Its four `lot-*` entries are historical; those files were removed on
+2026-10-28. The autumn photograph is not described as generated. The saved hero is 1672 pixels
+wide, and the largest tile copies are 1200 pixels wide.
+
+The complete public-photo credits and display-change notes are in
+[`docs/media-credits.md`](../../../docs/media-credits.md) and the browser-accessible
+`/static/media-credits.html`. All 14 Commons authors and license labels were checked on
+their source pages on November 30, 2026. This check does not establish ownership of the
+team-supplied photograph or the original account terms for generated assets.
 
 ## Home page scenes
 

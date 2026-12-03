@@ -3,7 +3,7 @@
 // the photo cross-fades in, particles fall at two depths (behind and in front of the words), the pointer
 // drives parallax and gusts, scrolling pushes the camera in, and a menu picks a scene or shuffles them.
 // With reduced motion the photos still change but nothing moves.
-import { esc } from "/static/common.js";
+import { esc, photoAttribution } from "/static/common.js";
 
 const $ = id => document.getElementById(id);
 const hero = document.querySelector(".hero");
@@ -51,7 +51,8 @@ async function showPhoto(p, first) {
     slotText();
   }
   $("photo-credit").innerHTML = p.page
-    ? `Photo: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.place)}</a> · ${esc(p.by)}, ${esc(p.license)}` : "";
+    ? `Photo: ${photoAttribution(p)}`
+    : '<a href="/static/media-credits.html" target="_blank" rel="noopener">Project image credits</a>';
 }
 
 /* ------------------------------------------------------------------ particles */

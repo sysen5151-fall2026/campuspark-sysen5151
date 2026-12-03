@@ -33,6 +33,7 @@ The body was added in Chapter 5; the signatures and shapes above are unchanged.
 import copy
 
 from functions.f5_3_commit_capacity_hold import commit_capacity_hold
+from functions.f2_validate_trip_eligibility import permit_covers_period
 
 _DAY_END = 24 * 60
 
@@ -78,6 +79,9 @@ def recheck_and_record_reservation(reservation_request: dict, *, eligibility: di
     if _is_text(request.get("request_id")):
         saved = reservation_store.saved_for(request["request_id"])
         if saved is not None:
+            if saved.get("status") == "cancelled":
+                return None, _issue_booking_refusal("missing_data", "This request was cancelled. "
+                    "Start a new booking request to hold a place."), reservation_store.all()
             return saved, None, reservation_store.all()
 
     refusal = _screen_request(request)
@@ -134,6 +138,9 @@ def _recheck_booking_eligibility(request, eligibility, approved_rules):
         return _issue_booking_refusal("missing_data", "The eligibility answer has no permit, so "
                                       "the permit rule could not be checked and the booking was "
                                       "not made.")
+    if not permit_covers_period(eligibility, start, end):
+        return _issue_booking_refusal("not_eligible", "The permit validity period does not cover "
+                                      "the whole requested stay, so the booking was not made.")
 
     pool_id = request["pool_id"]
     rule = _pool_rule(approved_rules, pool_id)

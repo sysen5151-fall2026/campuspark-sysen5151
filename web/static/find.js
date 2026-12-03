@@ -546,6 +546,7 @@ async function search(intro) {
   renderList();
   drawBeams();
   placeMarkers();
+  setWalk(null);   // the destination may have changed, so the walking line is drawn again even for the same lot
   if (map) { fit(res.options.map(o => o.lot_id), intro); if (res.options[0]) hot(res.options[0].lot_id); }
 }
 

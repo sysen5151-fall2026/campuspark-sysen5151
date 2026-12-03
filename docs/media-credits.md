@@ -1,0 +1,22 @@
+# CampusPark media credits
+
+CampusPark scales the images and crops their display to fit each panel. The home page adds dimming, weather, and text layers. The lot images show similar lots, not the named campus parking places. The app loads remote originals without rewriting their files. The original licenses remain linked below. Display crops of ShareAlike images retain the same license; the app adds no new restrictions to those images.
+
+The project log says Hangting Zhu supplied the autumn photograph. The team must confirm ownership or permission for that image. Three explanatory tiles were generated from the saved prompts. Their original account, generation terms, and any cost record remain unconfirmed. These gaps do not change the verified Commons licenses.
+
+| Image | Author | Source | License | Check |
+|---|---|---|---|---|
+| Cornell Botanic Gardens | Bimala Rai Colavito | [Original page](https://commons.wikimedia.org/wiki/File:The_Cornell_Botanic_Gardens.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Author and license verified on 2026-11-30 |
+| Beebe Lake and Triphammer Falls | P. Hughes | [Original page](https://commons.wikimedia.org/wiki/File:Cornell_University_-_Beebe_Lake_and_Triphammer_Falls.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Author and license verified on 2026-11-30 |
+| Ithaca Falls in winter | VillageHero | [Original page](https://commons.wikimedia.org/wiki/File:Ithaca_Falls_in_winter_3_(44330311385).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Author and license verified on 2026-11-30 |
+| Buttermilk Falls in winter | VillageHero | [Original page](https://commons.wikimedia.org/wiki/File:Buttermilk_falls_in_winter_(Ithaca)_(44518698994).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Author and license verified on 2026-11-30 |
+| Ithaca Falls | LBM1948 | [Original page](https://commons.wikimedia.org/wiki/File:Ithaca_Falls_01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Author and license verified on 2026-11-30 |
+| Cascadilla Gorge Trail | P. Hughes | [Original page](https://commons.wikimedia.org/wiki/File:Ithaca_-_Cascadilla_Gorge_Trail.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | Author and license verified on 2026-11-30 |
+| Cayuga Lake from the Johnson Museum | LBM1948 | [Original page](https://commons.wikimedia.org/wiki/File:Ithaca,_NY_01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Author and license verified on 2026-11-30 |
+| Lower Taughannock Falls | Awinch1001 | [Original page](https://commons.wikimedia.org/wiki/File:Lower_Taughannock_Falls_April_2024.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Author and license verified on 2026-11-30 |
+| Sunset on Cayuga Lake, Stewart Park | Arseny Khakhalin | [Original page](https://commons.wikimedia.org/wiki/File:Sunset_on_the_lake_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Author and license verified on 2026-11-30 |
+| Sunrise at Beebe Lake | Yisong Yue | [Original page](https://commons.wikimedia.org/wiki/File:Sunrise_at_Beebe_Lake_(4026352842).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Author and license verified on 2026-11-30 |
+| Summit View lot, University of Wyoming | Tony Webster | [Original page](https://commons.wikimedia.org/wiki/File:Summit_View_Parking_Lot_-_University_of_Wyoming_Campus_(52511610724).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | Author and license verified on 2026-11-30 |
+| Thompson Street structure, University of Michigan | Dwight Burdette | [Original page](https://commons.wikimedia.org/wiki/File:Thompson_Parking_Structure_at_Night,_University_of_Michigan_Campus,_Ann_Arbor,_Michigan_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Author and license verified on 2026-11-30 |
+| Lake Meridian Park lot, Kent, WA | Roc0ast3r | [Original page](https://commons.wikimedia.org/wiki/File:Parking_lot_at_Lake_Meridian_Park_(2025)_-_0001.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Author and license verified on 2026-11-30 |
+| Oak Street deck, Valdosta State University | Michael Rivera | [Original page](https://commons.wikimedia.org/wiki/File:VSU_Oak_St_Parking_Deck_5.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | Author and license verified on 2026-11-30 |

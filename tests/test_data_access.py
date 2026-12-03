@@ -12,7 +12,7 @@ from functions.f5_recheck_and_record_reservation import ReservationStore, rechec
 
 RULES = {"version": 1, "pools": {"P1": {"name": "North Lot", "capacity": 1, "permits": ["student"],
                                         "closures": []}}}
-ELIGIBLE = {"driver_id": "student01", "status": "eligible", "permit": "student"}
+ELIGIBLE = {"driver_id": "student01", "status": "eligible", "permit": "student", "valid_from": 0, "valid_until": 1440}
 
 
 def request(request_id, start=540, end=660, pool_id="P1"):

@@ -1,0 +1,403 @@
+{
+  "date": "2026-11-30",
+  "baseline_commit": "f9e194ec81c04fd78d108c61c004062404aa8fe7",
+  "remote_main_parent_verified": "188873883866ad285a923ec6b878f01b64789e1e",
+  "source_tree": "3f53b6ef9cfd144a2d46c55ef03c0c95cba33b2e",
+  "working_copy": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo",
+  "publish_status": "Local isolated copy; not pushed or merged.",
+  "baseline_tests": {
+    "developer_pass": 131,
+    "acceptance_placeholders_failed": 20
+  },
+  "updated_tests": {
+    "developer_pass": 206,
+    "new_boundary_cases": 25,
+    "acceptance_placeholders_failed": 20,
+    "warnings": 1,
+    "warning": "Starlette warns that its httpx TestClient path is deprecated; tests still pass.",
+    "final_duration_s": 12.08,
+    "new_failure_contract_cases": 15,
+    "new_cancellation_cases": 34,
+    "new_contract_signature_cases": 1,
+    "new_cases_total": 75
+  },
+  "baseline_new_regressions": {
+    "boundaries_failed": 10,
+    "boundaries_passed": 5,
+    "period_failed": 9,
+    "period_passed": 1
+  },
+  "integration": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "contract_version": "1.3.0",
+    "normal_threads": 30,
+    "http_requests": 328,
+    "format_checked_function_calls": 330,
+    "distinct_operations": 9,
+    "bursts": [
+      {
+        "label": "last_place_100",
+        "requests": 100,
+        "max_workers": 20,
+        "seconds": 0.21880420000070444,
+        "confirmations": 1,
+        "refusals": 99,
+        "distinct_confirmations": 1,
+        "saved_rows_after_reopen": 1,
+        "passed": true
+      },
+      {
+        "label": "same_request_100",
+        "requests": 100,
+        "max_workers": 20,
+        "seconds": 0.22165850000055798,
+        "confirmations": 100,
+        "refusals": 0,
+        "distinct_confirmations": 1,
+        "saved_rows_after_reopen": 1,
+        "passed": true
+      }
+    ],
+    "fault_cases": [
+      {
+        "case": "permit_missing_or_expired",
+        "input": null,
+        "result": {
+          "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+        },
+        "passed": true
+      },
+      {
+        "case": "permit_missing_or_expired",
+        "input": {},
+        "result": {
+          "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+        },
+        "passed": true
+      },
+      {
+        "case": "permit_missing_or_expired",
+        "input": {
+          "driver_id": "student01",
+          "status": "eligible",
+          "permit": "student"
+        },
+        "result": {
+          "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+        },
+        "passed": true
+      },
+      {
+        "case": "permit_missing_or_expired",
+        "input": {
+          "driver_id": "student01",
+          "status": "eligible",
+          "permit": "student",
+          "valid_from": 0,
+          "valid_until": 600
+        },
+        "result": {
+          "error": "We couldn't confirm a permit for that ID, so nothing was booked."
+        },
+        "passed": true
+      },
+      {
+        "case": "TimeoutError",
+        "passed": true
+      },
+      {
+        "case": "ConnectionError",
+        "passed": true
+      }
+    ],
+    "all_assertions_passed": true,
+    "limits": "Local ASGI transport; local fixture adapters; no real network latency, browser render, live identity or AI. Same machine, fresh venv and temporary databases."
+  },
+  "timing": [
+    {
+      "path": "admin",
+      "count": 30,
+      "min_ms": 2.0483,
+      "mean_ms": 2.4629266666666667,
+      "p95_ms": 2.8305,
+      "max_ms": 2.8479
+    },
+    {
+      "path": "last_place_100",
+      "count": 100,
+      "min_ms": 24.9215,
+      "mean_ms": 39.718404,
+      "p95_ms": 46.5636,
+      "max_ms": 50.6425
+    },
+    {
+      "path": "map_transport_failure",
+      "count": 2,
+      "min_ms": 2.2017,
+      "mean_ms": 2.24395,
+      "p95_ms": 2.2862,
+      "max_ms": 2.2862
+    },
+    {
+      "path": "options",
+      "count": 30,
+      "min_ms": 2.5715,
+      "mean_ms": 3.0257833333333335,
+      "p95_ms": 3.7695,
+      "max_ms": 4.5711
+    },
+    {
+      "path": "permit_missing_or_expired",
+      "count": 4,
+      "min_ms": 1.9502,
+      "mean_ms": 2.09315,
+      "p95_ms": 2.332,
+      "max_ms": 2.332
+    },
+    {
+      "path": "permit_transport_failure",
+      "count": 2,
+      "min_ms": 1.7446,
+      "mean_ms": 1.78805,
+      "p95_ms": 1.8315,
+      "max_ms": 1.8315
+    },
+    {
+      "path": "reserve",
+      "count": 30,
+      "min_ms": 7.7486,
+      "mean_ms": 8.704223333333333,
+      "p95_ms": 9.4168,
+      "max_ms": 10.1067
+    },
+    {
+      "path": "retrieve",
+      "count": 30,
+      "min_ms": 1.84,
+      "mean_ms": 2.2068466666666664,
+      "p95_ms": 2.5488,
+      "max_ms": 2.6744
+    },
+    {
+      "path": "same_request_100",
+      "count": 100,
+      "min_ms": 20.4453,
+      "mean_ms": 41.040106,
+      "p95_ms": 50.3762,
+      "max_ms": 55.343
+    },
+    {
+      "path": "F.1",
+      "count": 30,
+      "min_ms": 0.0197,
+      "mean_ms": 0.023236666666666666,
+      "p95_ms": 0.037,
+      "max_ms": 0.0379
+    },
+    {
+      "path": "F.2",
+      "count": 60,
+      "min_ms": 0.0039,
+      "mean_ms": 0.00492,
+      "p95_ms": 0.0073,
+      "max_ms": 0.0096
+    },
+    {
+      "path": "F.3",
+      "count": 60,
+      "min_ms": 0.0024,
+      "mean_ms": 0.009528333333333333,
+      "p95_ms": 0.0187,
+      "max_ms": 0.0269
+    },
+    {
+      "path": "F.4",
+      "count": 30,
+      "min_ms": 0.0156,
+      "mean_ms": 0.0173,
+      "p95_ms": 0.0203,
+      "max_ms": 0.0215
+    },
+    {
+      "path": "F.5",
+      "count": 30,
+      "min_ms": 5.3229,
+      "mean_ms": 5.81263,
+      "p95_ms": 6.6642,
+      "max_ms": 6.9324
+    },
+    {
+      "path": "F.5.3",
+      "count": 30,
+      "min_ms": 5.1145,
+      "mean_ms": 5.58231,
+      "p95_ms": 6.3647,
+      "max_ms": 6.7142
+    },
+    {
+      "path": "F.6",
+      "count": 60,
+      "min_ms": 0.0025,
+      "mean_ms": 0.0033216666666666668,
+      "p95_ms": 0.0041,
+      "max_ms": 0.005
+    },
+    {
+      "path": "F.7",
+      "count": 30,
+      "min_ms": 0.009,
+      "mean_ms": 0.01066,
+      "p95_ms": 0.0156,
+      "max_ms": 0.0165
+    }
+  ],
+  "dependencies": 28,
+  "fixed": [
+    "Permit answer validity window required across whole stay (DF.1), IO.3 v1.2.",
+    "Missing/mismatched permit answers and raised transport timeout/connection error refuse safely (DF.4).",
+    "Map transport failure returns explained no-options result; existing bookings remain.",
+    "Cross-driver request-ID replay cannot disclose a confirmation or overwrite its guidance at product HTTP boundary (D3).",
+    "SR.6 future-booking cancellation: F.8, IO.25/IO.26, atomic status change, full release, safe repeat, schema migration and cancelled lookup/retry."
+  ],
+  "confirmed_preexisting": [
+    "Blank destination already rejected before permit lookup (DF.2).",
+    "Same-driver duplicate requests already persisted once (DF.3).",
+    "F.6 already keeps booking and known address when route data unavailable (DF.5 current path)."
+  ],
+  "limitations": [
+    "AI not implemented or tested; user deferred credential setup.",
+    "Permit/map services and staff identity are fixtures, not live campus integrations.",
+    "Clean venv and fresh databases were tested on same machine, not never-used/teammate machine.",
+    "Twenty acceptance cases still deliberately fail as placeholders; criteria unchanged.",
+    "Rules and guidance cache reset on restart; saved reservations persist.",
+    "Notifications, real authentication and production privacy are not completed. Cancellation is limited to a future start on the same undated day, using the server-local clock.",
+    "GET booking lookup places fixture driver_id in query string; server/proxy logs may contain it.",
+    "Human provenance after Oct28 is incomplete; no reviewers/history invented.",
+    "Project root license not provided; third-party distribution terms are recorded, not a license grant."
+  ],
+  "artifacts": {
+    "updated_developer_tests.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\updated_developer_tests.xml",
+    "updated_developer_tests.log": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\updated_developer_tests.log",
+    "acceptance_placeholders.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\acceptance_placeholders.xml",
+    "http_timing.csv": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\http_timing.csv",
+    "interface_verification.csv": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\interface_verification.csv",
+    "integration_summary.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\integration_summary.json",
+    "dependency_inventory.csv": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\dependency_inventory.csv",
+    "http_observations.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\http_observations.json",
+    "internal_contract_observations.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\internal_contract_observations.json",
+    "final_developer_tests.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\final_developer_tests.xml",
+    "locked_acceptance_placeholders.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\locked_acceptance_placeholders.xml",
+    "final_developer_tests.log": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\final_developer_tests.log",
+    "failure_contract_tests.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\failure_contract_tests.xml",
+    "failure_contract_tests.log": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\failure_contract_tests.log",
+    "failure_contract_summary.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\failure_contract_summary.json",
+    "failure_contract_observations.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\failure_contract_observations.json",
+    "failure_contract_cases.csv": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\failure_contract_cases.csv",
+    "cancellation_tests.xml": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\cancellation_tests.xml",
+    "cancellation_tests.log": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\cancellation_tests.log",
+    "cancellation_summary.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\cancellation_summary.json",
+    "cancellation_observations.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\cancellation_observations.json",
+    "cancellation_cases.csv": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\cancellation_cases.csv",
+    "github_main_readonly.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\github_main_readonly.json",
+    "acceptance_file_identity.json": "C:\\Users\\10057\\Documents\\Codex\\2026-10-04\\milestone-x20\\work\\ch13\\repo_audit\\acceptance_file_identity.json"
+  },
+  "locked_install": {
+    "fresh_venv": true,
+    "same_machine": true,
+    "pip_check": "No broken requirements found.",
+    "packages": 28,
+    "developer_pass": 206,
+    "acceptance_placeholders_failed": 20,
+    "initial_fresh_install_developer_pass": 156,
+    "final_developer_pass": 206,
+    "final_test_environment_reused": true,
+    "current_28_locked_packages_match": true,
+    "original_fresh_install_evidence": "locked_developer_tests.xml",
+    "final_source_test_evidence": "final_developer_tests.xml",
+    "final_environment_evidence": "final_environment_verification.json"
+  },
+  "localhost_server_smoke": {
+    "passed": true,
+    "requests": 4,
+    "source": "uvicorn_startup_smoke.json",
+    "scope": "localhost TCP; home served and search/book/retrieve; no browser rendering claim"
+  },
+  "failure_contract_checks": {
+    "cases": 12,
+    "passed": 12,
+    "observed_values": 25,
+    "per_flow": {
+      "IO.20": 7,
+      "IO.21": 5,
+      "IO.22": 5,
+      "IO.13": 8
+    },
+    "nonnull_per_flow": {
+      "IO.20": 7,
+      "IO.21": 5,
+      "IO.13": 8,
+      "IO.22": 2
+    },
+    "rejected_screening_cases": 4,
+    "io13_reasons": [
+      "closed",
+      "missing_data",
+      "not_eligible",
+      "pool_full"
+    ],
+    "io22_reasons": [
+      "missing_data",
+      "pool_full"
+    ],
+    "all_assertions_passed": true,
+    "limits": "Temporary SQLite; actual Python boundaries. Not an HTTP timing sample or user acceptance. IO.20 is the existing request passed to F.5.2, not a separate serialized message. IO.22 dictionaries are observed only at C.5.3 output; F.5.1/F.5.2 invoke the notice builder with reason/message arguments. No fabricated IO.22 objects are counted."
+  },
+  "cancellation_checks": {
+    "cases": 20,
+    "passed": 20,
+    "recorded_at_utc": "2026-11-30T21:44:50.816183+00:00",
+    "contract_version": "1.3.0",
+    "source_hashes": {
+      "functions/f8_cancel_future_booking.py": "e1ae2731356929835bd95829df03640fd01ade82a55c39b4c465031d9899139e",
+      "data/reservation_db.py": "8259b8ccf3d39bfaafc4bd436f99bcc096621662ac7a1120a43089cc87092b69",
+      "api/service.py": "885d80f478a49d50bcd6f7d52d7374f3feabcb4cb65ef6ebbf5427c6143a3d23",
+      "api/main.py": "6ee87bfb4fa56440364878d963efd2b23a1641fd11314e2fb26be39dd96109db",
+      "contracts/api-v1.yaml": "0de515cfdc464faea0be694eb016bb1c7c4139775cc0e7eaf07ba7aa1cdc6036"
+    },
+    "full_overlap_cases": 4,
+    "partial_overlap_cases": 16,
+    "http_requests": 260,
+    "f8_calls_with_io25_io26_schema_checks": 40,
+    "all_assertions_passed": true,
+    "limits": "Local ASGI, real temporary SQLite and fixture permits/maps; injected same-day server minute 480. Technical evidence for SR.6, not human acceptance or multi-day deployment."
+  },
+  "current_contract_version": "1.3.0",
+  "current_contract_operations": 10,
+  "current_functions": "F.1-F.8 plus F.5.3 component operation",
+  "remote_main_readonly": {
+    "checked_at_utc": "2026-11-30T21:44:58.581Z",
+    "url": "https://api.github.com/repos/sysen5151-fall2026/campuspark-sysen5151/branches/main",
+    "method": "GitHub connector GET; read-only",
+    "branch": "main",
+    "commit": "188873883866ad285a923ec6b878f01b64789e1e",
+    "tree": "3f53b6ef9cfd144a2d46c55ef03c0c95cba33b2e",
+    "commit_date": "2026-11-13T04:45:46Z",
+    "message": "Merge pull request #5 from sysen5151-fall2026/chapter11-12-direct-ledger\n\nUse a direct SQLite ledger for the last parking place",
+    "local_changes_present_on_main": false,
+    "basis": "Remote tree is unchanged from the Chapter 11/12 baseline; Chapter 13 local changes have not been merged."
+  },
+  "cancellation_timing": {
+    "path": "F.8 cancellation",
+    "count": 40,
+    "min_ms": 0.0867,
+    "mean_ms": 2.910235,
+    "p95_ms": 6.2807,
+    "max_ms": 6.5518
+  },
+  "interface_records": {
+    "total": 20,
+    "non_ai": 19,
+    "ai_open": 1
+  }
+}

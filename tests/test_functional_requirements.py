@@ -87,7 +87,7 @@ def control_change(pool_id, account=ADMIN, capacity=None, permits=None, closures
 
 def eligibility(status="eligible", permit="student", driver_id=DRIVER):
     """IO.3 Identity and Permit Eligibility, as X.F.3 would answer."""
-    return {"driver_id": driver_id, "status": status, "permit": permit}
+    return {"driver_id": driver_id, "status": status, "permit": permit, "valid_from": 0, "valid_until": 1440}
 
 
 def parking_request(**changes):
